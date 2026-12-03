@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>近 3 日付费用户 · 48 小时承接评估</title>
+<style>
+  :root {
+    color-scheme: light;
+    --canvas: #f3f5f1;
+    --paper: #fff;
+    --ink: #1a2d34;
+    --muted: #52656b;
+    --line: #dbe4df;
+    --teal: #155e57;
+    --teal-soft: #e5f1eb;
+    --blue-soft: #eaf0f6;
+    --mint: #f1f8f5;
+    --warm: #fff3db;
+    --warm-ink: #764617;
+    --round: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 18px; }
+  body {
+    margin: 0; background: var(--canvas); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    font-size: 15px; line-height: 1.65;
+  }
+  main { width: min(100% - 64px, 1240px); margin-inline: auto; padding: 38px 0 50px; }
+  h1,h2,h3,h4,p { margin: 0; }
+  h1 { font-size: clamp(31px, 4.1vw, 53px); letter-spacing: -.047em; line-height: 1.16; }
+  h2 { font-size: clamp(21px, 2.3vw, 30px); letter-spacing: -.035em; line-height: 1.28; }
+  h3 { font-size: 18px; line-height: 1.35; }
+  .module-number { color: var(--teal); font-variant-numeric: tabular-nums; }
+  a { color: var(--teal); text-underline-offset: 4px; }
+  a:focus-visible, .table-scroll:focus-visible { outline: 2px solid #226e60; outline-offset: 3px; }
+  .meta { color: var(--muted); margin-top: 10px; }
+  .hero-nav { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 19px; }
+  .hero-nav a { font-size: 14px; text-decoration: none; font-weight: 630; padding-bottom: 2px; border-bottom: 1px solid #a8c5bb; }
+  .hero-nav a:hover { border-color: var(--teal); }
+  .section { margin-top: 24px; padding: 24px 26px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--round); }
+  .intro { max-width: 100ch; color: var(--muted); margin-top: 6px; font-size: 14px; }
+  .recommendation {
+    margin-top: 15px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    background: var(--teal-soft); border-radius: 11px; padding: 14px 18px; gap: 10px 28px;
+  }
+  .recommendation p { font-size: 14px; color: #2e494b; line-height: 1.6; }
+  .recommendation strong { color: #17443e; }
+  .callout-value { display: block; font-size: 20px; line-height: 1.2; margin-bottom: 4px; color: #17443e; font-weight: 740; }
+  .subsection { margin-top: 22px; }
+  .subsection h3 { margin-bottom: 4px; }
+  .note { font-size: 13px; line-height: 1.55; color: var(--muted); }
+  .stage-scope { margin-top: 7px; padding: 8px 11px; border-radius: 7px; background: var(--mint); }
+  .stage-scope strong, .stage-definition strong { color: var(--teal); }
+  .stage-definition { margin-top: 7px; }
+  .stage-share { margin-top: 6px; }
+  .stage-window-label { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; }
+  .stage-context { margin-top: 8px; }
+  .table-scroll {
+    max-width: 100%; overflow-x: auto; margin-top: 9px;
+    border: 1px solid var(--line); border-radius: 10px; scrollbar-color: #acc2b8 #eef3ee;
+  }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 13px; text-align: right; white-space: nowrap; }
+  thead th { background: #f0f4f0; color: #2b464b; font-size: 12.5px; line-height: 1.4; font-weight: 700; }
+  thead .category { text-align: center; }
+  thead tr + tr th { border-top: 1px solid var(--line); }
+  tbody + tbody > tr:first-child > *, tbody tr + tr > * { border-top: 1px solid #e5ebe7; }
+  tbody + tbody > tr:first-child > * { border-top-color: #c8d7cf; }
+  .align-left, thead .align-left { text-align: left; }
+  .divider { border-left: 1px solid var(--line); }
+  th.path-name {
+    padding-right: 9px; text-align: left; vertical-align: middle; background: #f7f9f6;
+  }
+  .window, .row-label { text-align: left; }
+  .window { width: 83px; }
+  .number { color: var(--ink); font-weight: 650; }
+  .share { color: var(--teal); font-size: 12px; line-height: 1.25; display: block; margin-top: 2px; }
+  .roi { color: var(--teal); background: #f6faf8; }
+  .third, thead .third { background: var(--warm); color: var(--warm-ink); }
+  .third .share { color: var(--warm-ink); }
+  .total th.window { background: var(--mint); color: var(--teal); }
+  .category.charge { background: var(--teal-soft); }
+  .category.gift { background: var(--blue-soft); }
+  .category.task { background: #ebf1ed; }
+  .distribution { min-width: 715px; }
+  .distribution th, .distribution td { padding-block: 8px; }
+  .distribution td.third .number { color: var(--warm-ink); }
+  .distribution .roi-row > * { border-top: 2px solid #b7cfc4; }
+  .distribution .roi-row .row-label { background: var(--teal-soft); color: var(--teal); }
+  .distribution .roi-row .number { font-weight: 750; }
+  .distribution thead .row-label { width: 172px; }
+  .metric-table { min-width: 915px; }
+  .metric-table .path-name { width: 132px; }
+  .sample-table { min-width: 670px; }
+  .sample-table th:first-child { min-width: 150px; }
+  .sample-table .totals > * { background: var(--mint); }
+  .sample-table tbody tr:first-child > *, .distribution tbody tr:first-child > *, .metric-table tbody:first-of-type tr:first-child > * { border-top: 1px solid var(--line); }
+  .sample-note { margin-top: 8px; }
+  .footnote { margin-top: 10px; }
+  .footnotes { display: grid; gap: 10px; margin: 13px 0 0; padding-left: 20px; }
+  .footnotes li { padding-left: 3px; color: #354c51; font-size: 14px; }
+  .source-links { margin-top: 13px; display: flex; flex-wrap: wrap; gap: 6px 17px; }
+  .source-links a { font-size: 13px; }
+  .scroll-note { display: none; }
+  @media (max-width: 1020px) { .scroll-note { display: block; margin-top: 6px; } }
+  @media (max-width: 660px) {
+    main { width: calc(100% - 28px); padding-top: 22px; }
+    .hero-nav { gap: 6px 16px; margin-top: 12px; }
+    .section { padding: 17px 13px; margin-top: 16px; }
+    .recommendation { grid-template-columns: 1fr; gap: 11px; padding: 12px; }
+    .subsection { margin-top: 17px; }
+    .table-scroll table th, .table-scroll table td { padding-inline: 10px; }
+    .table-scroll { max-width: 100%; }
+    .metric-table th.path-name, .distribution .row-label, .sample-table th:first-child {
+      position: sticky; z-index: 1; left: 0; box-shadow: inset -1px 0 var(--line);
+    }
+    tbody .row-label, .sample-table tbody th:first-child { background: var(--paper); }
+    .sample-table .totals th:first-child { background: var(--mint); }
+  }
+  @media (max-width: 430px) {
+    .hero-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero-nav a { justify-self: start; }
+  }
+  @media print {
+    body { background: white; }
+    main { width: 100%; padding: 0; }
+    .hero-nav,.scroll-note { display: none; }
+    .section { padding-inline: 0; border: 0; }
+    .table-scroll { overflow: visible; }
+    .table-scroll table { width: 100%; min-width: 0; font-size: 9pt; }
+    .table-scroll th,.table-scroll td { padding: 4px 5px; }
+    tbody { break-inside: avoid; }
+  }
+  .return-comparison { min-width: 960px; }
+  .return-comparison .arppu-column { background: var(--mint); }
+  .return-comparison .arppu-column .number { color: var(--teal); }
+  .return-amounts { min-width: 825px; }
+  .return-comparison th.path-name, .return-amounts th.path-name { min-width: 116px; }
+  .return-comparison td .detail, .return-amounts td .detail, .frequency-table td .detail, .frequency-table .population {
+    display: block; margin-top: 2px; color: var(--muted); font-size: 12px; font-weight: 500; line-height: 1.35;
+  }
+  .frequency-table .population { white-space: normal; }
+  .frequency-table .band-totals > td, .frequency-table .band-totals > th.window { background: var(--mint); }
+  .frequency-table .band-totals > td.roi { background: var(--teal-soft); }
+  .return-comparison thead .later-col { background: var(--warm); color: var(--warm-ink); }
+  .return-comparison td.later-col { background: #fff7e6; }
+  .return-comparison td.later-col .number, .return-comparison td.later-col .detail { color: var(--warm-ink); }
+  .return-amounts .low-band { background: #f5f8f5; }
+  .return-amounts .median { background: var(--mint); }
+  .return-insight {
+    margin-top: 12px; padding: 10px 13px; border-radius: 8px; background: var(--teal-soft);
+    color: #234c45; font-size: 14px; line-height: 1.6;
+  }
+  .wait-figure { margin: 16px 0 0; }
+  .wait-meta { display: flex; flex-wrap: wrap; gap: 4px 24px; color: var(--muted); font-size: 14px; }
+  .wait-meta strong { color: var(--ink); }
+  .wait-chart {
+    max-width: 940px; margin-top: 9px; padding: 10px 14px 12px; border: 1px solid var(--line); border-radius: 10px;
+    --wait-columns: 126px minmax(0,1fr) 139px;
+  }
+  .wait-axis, .wait-row { display: grid; grid-template-columns: var(--wait-columns); gap: 12px; align-items: center; }
+  .wait-axis { padding-bottom: 3px; }
+  .wait-axis, .wait-ticks { font-size: 11px; color: var(--muted); }
+  .wait-ticks { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+  .wait-list { list-style: none; margin: 0; padding: 0; }
+  .wait-row + .wait-row { border-top: 1px solid #edf1ee; }
+  .wait-row { min-height: 37px; font-size: 14px; }
+  .wait-name { color: var(--ink); font-weight: 630; white-space: nowrap; }
+  .wait-track {
+    height: 18px; background-color: #eef4f0; border-left: 1px solid #b5cbbf;
+    background-image: linear-gradient(to right, transparent calc(100% - 1px), #d9e6de calc(100% - 1px));
+    background-size: 25% 100%; border-radius: 0 5px 5px 0; overflow: hidden; box-sizing: content-box;
+  }
+  .wait-fill { display: block; width: var(--fill); height: 100%; background: #438475; border-radius: 0 5px 5px 0; }
+  .wait-row.peak .wait-fill { background: var(--teal); }
+  .wait-metric { display: flex; justify-content: space-between; gap: 6px; font-variant-numeric: tabular-nums; }
+  .wait-count { font-size: 13px; color: var(--muted); }
+  .wait-metric strong { color: var(--teal); }
+  .wait-caption { margin-top: 8px; }
+  @media (max-width: 660px) {
+    .wait-chart { --wait-columns: 88px minmax(0,1fr) 57px; padding: 8px; }
+    .wait-axis, .wait-row { gap: 6px; }
+    .wait-name { font-size: 12px; }
+    .wait-row { min-height: 44px; }
+    .wait-track { height: 15px; }
+    .wait-metric { align-items: end; flex-direction: column-reverse; gap: 0; line-height: 1.35; }
+    .wait-count { font-size: 11px; }
+    .wait-ticks { font-size: 9px; }
+  }
+  @media print {
+    .wait-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .wait-figure { break-inside: avoid; }
+  }
+  .impact-table { min-width: 800px; }
+  .impact-table th.impact-path { text-align: left; background: #f7f9f6; vertical-align: middle; width: 130px; }
+  .impact-table thead th.impact-path { background: #f0f4f0; }
+  .impact-table .impact-subtotal th:not(.impact-path), .impact-table .impact-subtotal td { background: #f3f8f5; font-weight: 650; }
+  .impact-table tr[data-group="unknown"] { color: var(--muted); }
+  .impact-table td[data-metric="reward"] { color: var(--teal); }
+  .impact-details { margin-top: 14px; }
+  .impact-details summary { color: var(--teal); cursor: pointer; font-size: 14px; font-weight: 630; }
+  .impact-details summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+  @media (max-width: 660px) {
+    .impact-table th.impact-path { position: sticky; z-index: 1; left: 0; box-shadow: inset -1px 0 var(--line); }
+  }
+  .entry-summary { min-width: 560px; }
+  .entry-detail-table { min-width: 600px; }
+  .entry-summary .entry-last, .entry-detail-table .entry-last { background: var(--mint); }
+  .entry-summary tbody tr:last-child td { font-weight: 700; }
+  .entry-details { margin-top: 14px; }
+  .entry-details summary { cursor: pointer; width: fit-content; color: var(--teal); font-weight: 700; }
+  .entry-details .note { margin-top: 5px; }
+  .entry-detail-table .comparison-unit { display: block; color: var(--muted); font-size: 11px; }
+  @media (max-width: 660px) {
+    .entry-summary { min-width: 0; table-layout: fixed; }
+    .entry-summary th { white-space: normal; }
+    .entry-summary .path-name { width: 26%; }
+    .table-scroll .entry-summary th, .table-scroll .entry-summary td { padding-inline: 6px; }
+  }
+  .entry-filters { display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 230px); gap: 12px; margin: 12px 0 8px; }
+  .entry-filters label { display: grid; gap: 4px; min-width: 0; color: var(--ink); font-size: 13px; font-weight: 650; }
+  .entry-filters select { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); color: var(--ink); font: inherit; font-weight: 500; }
+  .entry-filters select:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .entry-summary .entry-uv { width: 12%; }
+  .entry-summary .entry-daily-mean { display: block; color: var(--teal); font-size: 12px; font-weight: 550; }
+  @media (max-width: 660px) {
+    .entry-summary .path-name { width: 23%; }
+    .entry-summary .entry-uv { width: 13%; }
+    .entry-summary td { font-size: 12px; }
+    .entry-summary .entry-daily-mean { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+<main id="top">
+  <header class="hero">
+    <h1>近 3 日付费用户<br>48 小时承接评估</h1>
+    <p class="meta">WowChat / SahraChat 阿语区 · 新付费转入、30 日付费回流 · 2026 年 11 月 1–26 日入层 · 行为观察至 11 月 29 日</p>
+    <nav class="hero-nav" aria-label="报告目录">
+      <a href="#decision">1. 48h 方案判断</a>
+      <a href="#task-impact">2. 任务与主播投入</a>
+      <a href="#first-entry">3. 首次入层</a>
+      <a href="#all-entries">4. 全部实际入层</a>
+      <a href="#return-frequency">5. 回流分段表现</a>
+      <a href="#return-distribution">6. 累计复充分布</a>
+      <a href="#return-wait">7. 回流等待时间</a>
+      <a href="#v230-entry-cost">8. v2.30 进组前任务成本</a>
+      <a href="#method">9. 统计口径</a>
+    </nav>
+  </header>
+  <section class="section" id="decision" aria-labelledby="decision-title">
+    <h2 id="decision-title"><span class="module-number">1.</span> 48 小时方案的投入与复充</h2>
+    <div class="recommendation">
+      <p><span class="callout-value">58,176 钻 / 日</span>两条路径在拟提前转层的时段，历史日均完成 <strong>768.5 笔</strong>任务，涉及日均 <strong>186.9 名主播</strong>。未再充值的人次对应其中 <strong>85.7%</strong> 的奖励。</p>
+      <p><span class="callout-value">98.87 USD / 日</span>该时段的历史复充金额占两条路径可比日期内入层后 72 小时复充的 <strong>7.6%</strong>。新付费转入和 30 日付费回流分别为 <strong>55.73</strong> 和 <strong>43.14 USD / 日</strong>。</p>
+    </div>
+    <div class="subsection">
+      <h3>两条主要路径的分阶段表现</h3>
+      <p class="note stage-scope" id="stage-scope"><strong>按全部实际入层统计。</strong>同一用户每次重新进入近 3 日付费都单独计入。层内续期沿用本次入层起点。</p>
+      <p class="note stage-definition" id="stage-definition"><strong>分段任务 ROI</strong>为同一路径、同一时段的礼物价值（钻）÷ 实发任务成本（钻）。</p>
+      <p class="note scroll-note">横向滑动可查看后续时段。</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="两条主要路径各时段的复充、礼物和任务成本"><table class="distribution" aria-describedby="stage-scope stage-definition stage-share new-paid-followup" aria-label="两条主要路径各时段的复充、礼物、任务成本和 ROI"><thead><tr><th rowspan="2" scope="col" class="row-label">指标</th><th scope="colgroup" colspan="3" class="category charge divider">新付费转入</th><th scope="colgroup" colspan="3" class="category gift divider">30 日付费回流</th></tr><tr><th scope="col" class="divider">前 24h</th><th scope="col" class="">24–48h</th><th scope="col" class="third">48–72h<span class="stage-window-label">后续观察</span></th><th scope="col" class="divider">前 24h</th><th scope="col" class="">24–48h</th><th scope="col" class="third">48–72h</th></tr></thead><tbody><tr><th scope="row" class="row-label">复充金额（USD）</th><td class="divider"><strong class="number">6,084.23</strong><span class="share">39.2%</span></td><td class=""><strong class="number">5,352.71</strong><span class="share">34.5%</span></td><td class="third"><strong class="number">4,085.63</strong><span class="share">26.3%</span></td><td class="divider"><strong class="number">7,638.63</strong><span class="share">43.9%</span></td><td class=""><strong class="number">5,294.95</strong><span class="share">30.4%</span></td><td class="third"><strong class="number">4,485.78</strong><span class="share">25.8%</span></td></tr><tr><th scope="row" class="row-label">礼物价值（钻）</th><td class="divider"><strong class="number">4,911,350</strong><span class="share">38.2%</span></td><td class=""><strong class="number">3,839,490</strong><span class="share">29.9%</span></td><td class="third"><strong class="number">4,096,140</strong><span class="share">31.9%</span></td><td class="divider"><strong class="number">13,372,520</strong><span class="share">55.3%</span></td><td class=""><strong class="number">6,523,990</strong><span class="share">27.0%</span></td><td class="third"><strong class="number">4,277,865</strong><span class="share">17.7%</span></td></tr><tr><th scope="row" class="row-label">已发任务奖励（钻）</th><td class="divider"><strong class="number">1,992,930</strong><span class="share">40.4%</span></td><td class=""><strong class="number">1,644,845</strong><span class="share">33.3%</span></td><td class="third"><strong class="number">1,298,905</strong><span class="share">26.3%</span></td><td class="divider"><strong class="number">3,234,155</strong><span class="share">55.5%</span></td><td class=""><strong class="number">1,335,270</strong><span class="share">22.9%</span></td><td class="third"><strong class="number">1,254,140</strong><span class="share">21.5%</span></td></tr><tr class="roi-row"><th scope="row" class="row-label">任务 ROI</th><td class="divider roi"><strong class="number">2.46 倍</strong></td><td class="roi"><strong class="number">2.33 倍</strong></td><td class="third"><strong class="number">3.15 倍</strong></td><td class="divider roi"><strong class="number">4.13 倍</strong></td><td class="roi"><strong class="number">4.89 倍</strong></td><td class="third"><strong class="number">3.41 倍</strong></td></tr></tbody></table></div>
+      <p class="note stage-share" id="stage-share">各项百分比以同一路径、同指标的 72 小时合计为分母。</p>
+      <p class="note stage-context" id="new-paid-followup"><strong>新付费转入优先看前 48 小时。</strong>用户通常在首充满 24 小时后从新付费转入，未复充时距最近一笔充值满 72 小时通常还剩约 48 小时。48–72 小时用于观察复充续期和转层后的行为。这一段实发 <strong>1,298,905 钻</strong>，其中任务完成明细中目标分层标为近 3 日付费的为 <strong>835,830 钻（64.3%）</strong>，其余为 463,075 钻。评估方案的直接影响时，比较两套规则下任务资格有变化的时段。</p>
+    </div>
+    <p class="note footnote">实验组从最近一笔有效充值起算 48 小时。转层后的任务按实际分层释放。实验净成本与充值、消费变化按两组全量入组用户比较。</p>
+  </section>
+
+  <section class="section" id="task-impact" aria-labelledby="task-impact-title">
+    <h2 id="task-impact-title"><span class="module-number">2.</span> 任务与主播投入</h2>
+    <p class="intro">新付费转入和 30 日付费回流共 3,482 人、4,855 人次。入层人次为 11 月 1–26 日合计。任务、奖励和 UV 均按 11 月 4–26 日共 23 个任务完成日取日均。</p>
+    <p class="note footnote"><strong>日均被完成任务的用户。</strong>每天统计该行里有任务被完成的目标用户，按 UID 去重后取日均。</p>
+    <p class="note footnote"><strong>日均主播 UV。</strong>每天对完成该行用户任务的主播 UID 去重，再把每日人数加总除以 23。同一主播可以计入多个日期，合计行在每天合并两条路径后去重。</p>
+    <p class="return-insight">例如，用户在首充满 24 小时后由新付费转入，且首充后一直未再充值。按最近充值回放会看入层后约 <strong>24–48 小时</strong>的提前转层时段。按实际入层观察则固定看入层后 <strong>48–72 小时</strong>，覆盖这段时间转层后完成的任务。</p>
+    <div class="subsection" id="task-earlier">
+      <h3>按最近充值回放的提前转层时段</h3>
+      <p class="note">从最近一笔有效充值起算。取任务完成时距该笔充值已满 48 小时、未满 72 小时，且当时仍属于近 3 日付费的记录。再次充值时重新计时。这些记录用于估算提前转层可能影响的任务量和奖励。实发奖励占可比日期两条路径 72 小时窗内近 3 日付费任务奖励的 14.6%。</p>
+      <p class="note scroll-note">横向滑动可查看各项指标。</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="按最近充值回放的提前转层时段">
+        <table class="impact-table" aria-label="按最近充值回放的提前转层时段">
+          <thead><tr><th class="align-left impact-path" scope="col">入层路径</th>
+          <th class="align-left" scope="col">入层后复充</th><th scope="col">入层人次（合计）</th><th scope="col">日均被完成任务的用户（UV）</th><th scope="col">日均任务 PV（笔）</th><th scope="col">日均实发奖励（钻）</th><th scope="col">日均主播 UV（人）</th></tr></thead>
+          <tbody><tr data-path="all" data-group="all" class="impact-subtotal"><th class="impact-path" scope="rowgroup" rowspan="1">两条路径</th><th class="align-left" scope="row">合计</th><td>4,851</td><td data-metric="userUV">113.3</td><td data-metric="taskPV">768.5</td><td data-metric="reward">58,176</td><td data-metric="anchorUV">186.9</td></tr></tbody><tbody><tr data-path="新付费用户" data-group="all" class="impact-subtotal"><th class="impact-path" scope="rowgroup" rowspan="3">新付费转入</th><th class="align-left" scope="row">合计</th><td>2,783</td><td data-metric="userUV">58.2</td><td data-metric="taskPV">401.7</td><td data-metric="reward">30,631</td><td data-metric="anchorUV">108.1</td></tr><tr data-path="新付费用户" data-group="no"><th class="align-left" scope="row">未再充值</th><td>2,247</td><td data-metric="userUV">50.7</td><td data-metric="taskPV">354.5</td><td data-metric="reward">27,037</td><td data-metric="anchorUV">91.3</td></tr><tr data-path="新付费用户" data-group="yes"><th class="align-left" scope="row">有复充</th><td>536</td><td data-metric="userUV">7.5</td><td data-metric="taskPV">47.2</td><td data-metric="reward">3,594</td><td data-metric="anchorUV">18.9</td></tr></tbody><tbody><tr data-path="30日付费用户" data-group="all" class="impact-subtotal"><th class="impact-path" scope="rowgroup" rowspan="3">30 日付费回流</th><th class="align-left" scope="row">合计</th><td>2,068</td><td data-metric="userUV">55.0</td><td data-metric="taskPV">366.8</td><td data-metric="reward">27,545</td><td data-metric="anchorUV">89.9</td></tr><tr data-path="30日付费用户" data-group="no"><th class="align-left" scope="row">未再充值</th><td>1,309</td><td data-metric="userUV">45.7</td><td data-metric="taskPV">306.8</td><td data-metric="reward">22,793</td><td data-metric="anchorUV">70.5</td></tr><tr data-path="30日付费用户" data-group="yes"><th class="align-left" scope="row">有复充</th><td>759</td><td data-metric="userUV">9.3</td><td data-metric="taskPV">60.0</td><td data-metric="reward">4,752</td><td data-metric="anchorUV">22.3</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="note footnote">新付费转入日均 30,631 钻，其中 85.0% 落在入层后 24–48 小时。30 日付费回流日均 27,545 钻，集中在入层后 48–72 小时。</p>
+    <div class="subsection" id="task-48to72">
+      <h3>按实际入层观察 48–72 小时</h3>
+      <p class="note">从每次实际进入近 3 日付费的时点起算，固定观察入层后 48–72 小时。续期沿用入层时点，也计入期间转层后完成的任务。4 次触发单待核的人次在各路径下单列。</p>
+      <p class="note scroll-note">横向滑动可查看各项指标。</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="按实际入层观察 48–72 小时">
+        <table class="impact-table" aria-label="按实际入层观察 48–72 小时">
+          <thead><tr><th class="align-left impact-path" scope="col">入层路径</th>
+          <th class="align-left" scope="col">入层后复充</th><th scope="col">入层人次（合计）</th><th scope="col">日均被完成任务的用户（UV）</th><th scope="col">日均任务 PV（笔）</th><th scope="col">日均实发奖励（钻）</th><th scope="col">日均主播 UV（人）</th></tr></thead>
+          <tbody><tr data-path="all" data-group="all" class="impact-subtotal"><th class="impact-path" scope="rowgroup" rowspan="1">两条路径</th><th class="align-left" scope="row">合计</th><td>4,855</td><td data-metric="userUV">138.8</td><td data-metric="taskPV">1,097.0</td><td data-metric="reward">99,247</td><td data-metric="anchorUV">279.2</td></tr></tbody><tbody><tr data-path="新付费用户" data-group="all" class="impact-subtotal"><th class="impact-path" scope="rowgroup" rowspan="4">新付费转入</th><th class="align-left" scope="row">合计</th><td>2,785</td><td data-metric="userUV">62.0</td><td data-metric="taskPV">531.4</td><td data-metric="reward">50,080</td><td data-metric="anchorUV">149.8</td></tr><tr data-path="新付费用户" data-group="no"><th class="align-left" scope="row">未再充值</th><td>2,247</td><td data-metric="userUV">39.7</td><td data-metric="taskPV">267.8</td><td data-metric="reward">20,238</td><td data-metric="anchorUV">70.1</td></tr><tr data-path="新付费用户" data-group="yes"><th class="align-left" scope="row">有复充</th><td>536</td><td data-metric="userUV">22.3</td><td data-metric="taskPV">263.6</td><td data-metric="reward">29,843</td><td data-metric="anchorUV">85.5</td></tr><tr data-path="新付费用户" data-group="unknown"><th class="align-left" scope="row">触发单待核</th><td>2</td><td data-metric="userUV">0.0</td><td data-metric="taskPV">0.0</td><td data-metric="reward">0</td><td data-metric="anchorUV">0.0</td></tr></tbody><tbody><tr data-path="30日付费用户" data-group="all" class="impact-subtotal"><th class="impact-path" scope="rowgroup" rowspan="4">30 日付费回流</th><th class="align-left" scope="row">合计</th><td>2,070</td><td data-metric="userUV">76.8</td><td data-metric="taskPV">565.6</td><td data-metric="reward">49,167</td><td data-metric="anchorUV">149.5</td></tr><tr data-path="30日付费用户" data-group="no"><th class="align-left" scope="row">未再充值</th><td>1,309</td><td data-metric="userUV">47.8</td><td data-metric="taskPV">319.0</td><td data-metric="reward">23,774</td><td data-metric="anchorUV">73.3</td></tr><tr data-path="30日付费用户" data-group="yes"><th class="align-left" scope="row">有复充</th><td>759</td><td data-metric="userUV">28.9</td><td data-metric="taskPV">246.4</td><td data-metric="reward">25,389</td><td data-metric="anchorUV">83.7</td></tr><tr data-path="30日付费用户" data-group="unknown"><th class="align-left" scope="row">触发单待核</th><td>2</td><td data-metric="userUV">0.0</td><td data-metric="taskPV">0.1</td><td data-metric="reward">3</td><td data-metric="anchorUV">0.1</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <details class="impact-details">
+      <summary>查看复充分组、去重与日均口径</summary>
+      <ul class="footnotes">
+        <li><strong>按入层人次归属。</strong>新付费转入和 30 日付费回流以入层前的标签区分。每次实际入层独立起算，遇注册满 30 天或下一次实际入层截止。入层后 48–72 小时窗含右端。</li>
+        <li><strong>按整段观察是否复充。</strong>排除触发本次入层的成功订单。触发单待核的人次在固定观察表单列，按充值回放使用可匹配触发单的样本。同一用户的不同入层可以归入不同复充分组。</li>
+        <li><strong>按任务完成日计算。</strong>用户 UV 按目标 UID 去重，任务 PV 按唯一奖励订单，奖励为实发钻石。主播 UV 统计身份为主播的完成者，陪聊产生的任务及奖励纳入对应指标。</li>
+        <li><strong>回放期复充。</strong>按本次充值前的上一笔有效充值计算间隔，金额以 15678 毛额 USD 计。实发奖励是历史投入，净节省还取决于流转后的任务支出。</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="section" id="first-entry" aria-labelledby="first-title">
+    <h2 id="first-title"><span class="module-number">3.</span> 首次入层</h2>
+    <p class="intro">每人每条路径取统计期内首次实际入层，作为与原报告可直接核对的样本。</p>
+    <div class="subsection">
+      <h3>24、48、72 小时累计</h3>
+      <p class="note">每格百分比以该路径、该指标的 72 小时累计值为分母。任务 ROI 显示倍数。</p>
+      <p class="note scroll-note">横向滑动可查看全部指标。</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="首次入层累计指标"><table class="metric-table" aria-label="首次入层累计指标"><thead><tr>
+        <th scope="col" rowspan="2" class="align-left">入层路径</th><th scope="col" rowspan="2" class="align-left">时段</th>
+        <th scope="colgroup" colspan="3" class="category charge">充值</th>
+        <th scope="colgroup" colspan="3" class="category gift divider">送礼</th>
+        <th scope="colgroup" colspan="2" class="category task divider">任务</th>
+        </tr><tr><th scope="col" class="">UV（人）</th><th scope="col" class="">PV（笔）</th><th scope="col" class="">金额（USD）</th><th scope="col" class="divider">UV（人）</th><th scope="col" class="">PV（笔）</th><th scope="col" class="">礼物价值（钻）</th><th scope="col" class="divider">成本（钻）</th><th scope="col" class="">任务 ROI</th></tr></thead><tbody data-path="新付费转入"><tr class="" data-key="24"><th class="path-name" scope="rowgroup" rowspan="3">新付费转入</th><th scope="row" class="window">24h</th><td class="" data-field="recharge-uv"><strong class="number">369</strong><span class="share">58.2%</span></td><td class="" data-field="recharge-pv"><strong class="number">822</strong><span class="share">40.7%</span></td><td class="" data-field="recharge-amount"><strong class="number">6,084.23</strong><span class="share">38.0%</span></td><td class="divider" data-field="gift-uv"><strong class="number">1,073</strong><span class="share">66.7%</span></td><td class="" data-field="gift-pv"><strong class="number">48,197</strong><span class="share">47.3%</span></td><td class="" data-field="gift-amount"><strong class="number">4,911,350</strong><span class="share">37.4%</span></td><td class="divider" data-field="task-Diamonds"><strong class="number">1,992,930</strong><span class="share">39.4%</span></td><td class="roi" data-field="taskROI-times"><strong class="number">2.46 倍</strong></td></tr><tr class="" data-key="48"><th scope="row" class="window">48h</th><td class="" data-field="recharge-uv"><strong class="number">517</strong><span class="share">81.5%</span></td><td class="" data-field="recharge-pv"><strong class="number">1,439</strong><span class="share">71.3%</span></td><td class="" data-field="recharge-amount"><strong class="number">11,436.94</strong><span class="share">71.4%</span></td><td class="divider" data-field="gift-uv"><strong class="number">1,355</strong><span class="share">84.2%</span></td><td class="" data-field="gift-pv"><strong class="number">74,576</strong><span class="share">73.2%</span></td><td class="" data-field="gift-amount"><strong class="number">8,750,840</strong><span class="share">66.6%</span></td><td class="divider" data-field="task-Diamonds"><strong class="number">3,638,060</strong><span class="share">71.9%</span></td><td class="roi" data-field="taskROI-times"><strong class="number">2.41 倍</strong></td></tr><tr class="total" data-key="72"><th scope="row" class="window">72h</th><td class="" data-field="recharge-uv"><strong class="number">634</strong><span class="share">100.0%</span></td><td class="" data-field="recharge-pv"><strong class="number">2,019</strong><span class="share">100.0%</span></td><td class="" data-field="recharge-amount"><strong class="number">16,016.07</strong><span class="share">100.0%</span></td><td class="divider" data-field="gift-uv"><strong class="number">1,609</strong><span class="share">100.0%</span></td><td class="" data-field="gift-pv"><strong class="number">101,854</strong><span class="share">100.0%</span></td><td class="" data-field="gift-amount"><strong class="number">13,135,060</strong><span class="share">100.0%</span></td><td class="divider" data-field="task-Diamonds"><strong class="number">5,058,750</strong><span class="share">100.0%</span></td><td class="roi" data-field="taskROI-times"><strong class="number">2.60 倍</strong></td></tr></tbody><tbody data-path="30 日付费回流"><tr class="" data-key="24"><th class="path-name" scope="rowgroup" rowspan="3">30 日付费回流</th><th scope="row" class="window">24h</th><td class="" data-field="recharge-uv"><strong class="number">350</strong><span class="share">68.2%</span></td><td class="" data-field="recharge-pv"><strong class="number">852</strong><span class="share">52.9%</span></td><td class="" data-field="recharge-amount"><strong class="number">5,112.18</strong><span class="share">46.6%</span></td><td class="divider" data-field="gift-uv"><strong class="number">1,113</strong><span class="share">87.0%</span></td><td class="" data-field="gift-pv"><strong class="number">68,618</strong><span class="share">59.2%</span></td><td class="" data-field="gift-amount"><strong class="number">8,636,165</strong><span class="share">55.9%</span></td><td class="divider" data-field="task-Diamonds"><strong class="number">2,266,865</strong><span class="share">55.9%</span></td><td class="roi" data-field="taskROI-times"><strong class="number">3.81 倍</strong></td></tr><tr class="" data-key="48"><th scope="row" class="window">48h</th><td class="" data-field="recharge-uv"><strong class="number">449</strong><span class="share">87.5%</span></td><td class="" data-field="recharge-pv"><strong class="number">1,272</strong><span class="share">78.9%</span></td><td class="" data-field="recharge-amount"><strong class="number">8,525.71</strong><span class="share">77.7%</span></td><td class="divider" data-field="gift-uv"><strong class="number">1,211</strong><span class="share">94.7%</span></td><td class="" data-field="gift-pv"><strong class="number">95,823</strong><span class="share">82.7%</span></td><td class="" data-field="gift-amount"><strong class="number">12,879,350</strong><span class="share">83.4%</span></td><td class="divider" data-field="task-Diamonds"><strong class="number">3,191,595</strong><span class="share">78.6%</span></td><td class="roi" data-field="taskROI-times"><strong class="number">4.04 倍</strong></td></tr><tr class="total" data-key="72"><th scope="row" class="window">72h</th><td class="" data-field="recharge-uv"><strong class="number">513</strong><span class="share">100.0%</span></td><td class="" data-field="recharge-pv"><strong class="number">1,612</strong><span class="share">100.0%</span></td><td class="" data-field="recharge-amount"><strong class="number">10,975.79</strong><span class="share">100.0%</span></td><td class="divider" data-field="gift-uv"><strong class="number">1,279</strong><span class="share">100.0%</span></td><td class="" data-field="gift-pv"><strong class="number">115,867</strong><span class="share">100.0%</span></td><td class="" data-field="gift-amount"><strong class="number">15,451,800</strong><span class="share">100.0%</span></td><td class="divider" data-field="task-Diamonds"><strong class="number">4,058,755</strong><span class="share">100.0%</span></td><td class="roi" data-field="taskROI-times"><strong class="number">3.81 倍</strong></td></tr></tbody></table></div>
+    </div>
+    <div class="subsection">
+      <h3>分段日均</h3>
+      <p class="note">各段实际发生量除以 26 个入层日。每段 UV 单独去重，同一人可以出现在多个时段。</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="首次入层分段日均"><table class="metric-table" aria-label="首次入层分段日均"><thead><tr>
+        <th scope="col" rowspan="2" class="align-left">入层路径</th><th scope="col" rowspan="2" class="align-left">时段</th>
+        <th scope="colgroup" colspan="3" class="category charge">充值</th>
+        <th scope="colgroup" colspan="3" class="category gift divider">送礼</th>
+        <th scope="colgroup" colspan="2" class="category task divider">任务</th>
+        </tr><tr><th scope="col" class="">UV（人）</th><th scope="col" class="">PV（笔）</th><th scope="col" class="">金额（USD）</th><th scope="col" class="divider">UV（人）</th><th scope="col" class="">PV（笔）</th><th scope="col" class="">礼物价值（钻）</th><th scope="col" class="divider">成本（钻）</th><th scope="col" class="">任务 ROI</th></tr></thead><tbody data-path="新付费转入"><tr class="" data-key="1"><th class="path-name" scope="rowgroup" rowspan="3">新付费转入</th><th scope="row" class="window">前 24h</th><td class="" data-field="recharge-uv"><strong class="number">14.2</strong></td><td class="" data-field="recharge-pv"><strong class="number">31.6</strong></td><td class="" data-field="recharge-amount"><strong class="number">234.01</strong></td><td class="divider" data-field="gift-uv"><strong class="number">41.3</strong></td><td class="" data-field="gift-pv"><strong class="number">1,853.7</strong></td><td class="" data-field="gift-amount"><strong class="number">188,898.1</strong></td><td class="divider" data-field="task-Diamonds"><strong class="number">76,651.2</strong></td><td class="roi" data-field="taskROI-times"><strong class="number">2.46 倍</strong></td></tr><tr class="" data-key="2"><th scope="row" class="window">24–48h</th><td class="" data-field="recharge-uv"><strong class="number">11.1</strong></td><td class="" data-field="recharge-pv"><strong class="number">23.7</strong></td><td class="" data-field="recharge-amount"><strong class="number">205.87</strong></td><td class="divider" data-field="gift-uv"><strong class="number">35.8</strong></td><td class="" data-field="gift-pv"><strong class="number">1,014.6</strong></td><td class="" data-field="gift-amount"><strong class="number">147,672.7</strong></td><td class="divider" data-field="task-Diamonds"><strong class="number">63,274.2</strong></td><td class="roi" data-field="taskROI-times"><strong class="number">2.33 倍</strong></td></tr><tr class="" data-key="3"><th scope="row" class="window third">48–72h</th><td class="" data-field="recharge-uv"><strong class="number">10.9</strong></td><td class="" data-field="recharge-pv"><strong class="number">22.3</strong></td><td class="" data-field="recharge-amount"><strong class="number">176.12</strong></td><td class="divider" data-field="gift-uv"><strong class="number">35.7</strong></td><td class="" data-field="gift-pv"><strong class="number">1,049.2</strong></td><td class="" data-field="gift-amount"><strong class="number">168,623.8</strong></td><td class="divider" data-field="task-Diamonds"><strong class="number">54,641.9</strong></td><td class="roi" data-field="taskROI-times"><strong class="number">3.09 倍</strong></td></tr></tbody><tbody data-path="30 日付费回流"><tr class="" data-key="1"><th class="path-name" scope="rowgroup" rowspan="3">30 日付费回流</th><th scope="row" class="window">前 24h</th><td class="" data-field="recharge-uv"><strong class="number">13.5</strong></td><td class="" data-field="recharge-pv"><strong class="number">32.8</strong></td><td class="" data-field="recharge-amount"><strong class="number">196.62</strong></td><td class="divider" data-field="gift-uv"><strong class="number">42.8</strong></td><td class="" data-field="gift-pv"><strong class="number">2,639.2</strong></td><td class="" data-field="gift-amount"><strong class="number">332,160.2</strong></td><td class="divider" data-field="task-Diamonds"><strong class="number">87,187.1</strong></td><td class="roi" data-field="taskROI-times"><strong class="number">3.81 倍</strong></td></tr><tr class="" data-key="2"><th scope="row" class="window">24–48h</th><td class="" data-field="recharge-uv"><strong class="number">7.5</strong></td><td class="" data-field="recharge-pv"><strong class="number">16.2</strong></td><td class="" data-field="recharge-amount"><strong class="number">131.29</strong></td><td class="divider" data-field="gift-uv"><strong class="number">25.7</strong></td><td class="" data-field="gift-pv"><strong class="number">1,046.3</strong></td><td class="" data-field="gift-amount"><strong class="number">163,199.4</strong></td><td class="divider" data-field="task-Diamonds"><strong class="number">35,566.5</strong></td><td class="roi" data-field="taskROI-times"><strong class="number">4.59 倍</strong></td></tr><tr class="" data-key="3"><th scope="row" class="window third">48–72h</th><td class="" data-field="recharge-uv"><strong class="number">7.3</strong></td><td class="" data-field="recharge-pv"><strong class="number">13.1</strong></td><td class="" data-field="recharge-amount"><strong class="number">94.23</strong></td><td class="divider" data-field="gift-uv"><strong class="number">25.3</strong></td><td class="" data-field="gift-pv"><strong class="number">770.9</strong></td><td class="" data-field="gift-amount"><strong class="number">98,940.4</strong></td><td class="divider" data-field="task-Diamonds"><strong class="number">33,352.3</strong></td><td class="roi" data-field="taskROI-times"><strong class="number">2.97 倍</strong></td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="section" id="all-entries" aria-labelledby="all-title">
+    <h2 id="all-title"><span class="module-number">4.</span> 全部实际入层</h2>
+    <p class="intro">新付费转入和 30 日付费回流的每次实际入层独立起算。留在近 3 日付费期间的续期沿用该次入层起点。</p>
+    <div class="subsection">
+      <h3>入层人数与人次</h3>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="各路径的入层人数与入层人次"><table class="sample-table" aria-label="各路径的入层人数与入层人次"><thead><tr><th scope="col" class="align-left">入层路径</th><th scope="col">去重人数</th><th scope="col">全部入层人次</th><th scope="col">同路径重复次数</th><th scope="col">匹配到触发单人次</th></tr></thead><tbody><tr><th class="align-left" scope="row">新付费转入</th><td>2,785</td><td>2,785</td><td>0</td><td>2,783</td></tr><tr><th class="align-left" scope="row">30 日付费回流</th><td>1,455</td><td>2,070</td><td>615</td><td>2,068</td></tr><tr class="totals"><th class="align-left" scope="row">合计（跨路径去重人数）</th><td><strong>3,482</strong></td><td><strong>4,855</strong></td><td><strong>615</strong></td><td><strong>4,851</strong></td></tr></tbody></table></div>
+      <p class="note sample-note" id="return-count-reconciliation"><strong>30 日付费回流对账。</strong>11 月 1–26 日共 2,070 次回流，日均 79.6 次，全期去重 1,455 人。同期分层流转看板按日去重后加总为 2,119，其中 aid=wowchat 为 2,013。看板按当天最后一次分层变更的来源归类，本报告也从历史标签中识别当天回流后续期或转层的记录。<a href="https://data-platform.aopacloud.live/bi/#/dashboard/2096">分层流转看板</a></p>
+      <p class="note sample-note">两条路径合计有 1,009 人至少入层两次。同路径重复次数从该路径的第 2 次入层起算。</p>
+      <p class="note sample-note">回流组有 <strong>463 人</strong>多次从 30 日付费回流。补计的 <strong>615 次</strong>入层在各自的 72 小时内贡献 <strong>783 笔复充</strong>、<strong>6,456.74 USD</strong> 和 <strong>8,727,475 钻礼物价值</strong>。</p>
+    </div>
+    <div class="subsection">
+      <h3>24、48、72 小时累计</h3>
+      <p class="note">充值和送礼 UV 按用户去重。任务 PV 按实发钻石奖励订单去重，主播 UV 按同一行内完成过任务的主播 UID 去重。同一订单归入最近一次有效入层。</p>
+      <p class="note scroll-note">横向滑动可查看全部指标。</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="全部实际入层累计指标"><table class="metric-table" aria-label="全部实际入层累计指标"><thead><tr>
+        <th scope="col" rowspan="2" class="align-left">入层路径</th><th scope="col" rowspan="2" class="align-left">时段</th>
+        <th scope="colgroup" colspan="3" class="category charge">充值</th>
+        <th scope="colgroup" colspan="3" class="category gift divider">送礼</th>
+        <th scope="colgroup" colspan="4" class="category task divider">任务</th>
+        </tr><tr><th scope="col" class="">UV（人）</th><th scope="col" class="">PV（笔）</th><th scope="col" class="">金额（USD）</th><th scope="col" class="divider">UV（人）</th><th scope="col" class="">PV（笔）</th><th scope="col" class="">礼物价值（钻）</th><th scope="col" class="divider">任务 PV（笔）</th><th scope="col">主播 UV（人）</th><th scope="col" class="">成本（钻）</th><th scope="col" class="">任务 ROI</th></tr></thead><tbody data-path="新付费转入"><tr class="" data-key="24"><th class="path-name" scope="rowgroup" rowspan="3">新付费转入</th><th scope="row" class="window">24h</th><td class="" data-field="recharge-uv"><strong class="number">369</strong><span class="share">69.0%</span></td><td class="" data-field="recharge-pv"><strong class="number">822</strong><span class="share">43.7%</span></td><td class="" data-field="recharge-amount"><strong class="number">6,084.23</strong><span class="share">39.2%</span></td><td class="divider" data-field="gift-uv"><strong class="number">1,073</strong><span class="share">67.4%</span></td><td class="" data-field="gift-pv"><strong class="number">48,197</strong><span class="share">49.1%</span></td><td class="" data-field="gift-amount"><strong class="number">4,911,350</strong><span class="share">38.2%</span></td><td class="divider" data-field="task-pv"><strong class="number">19,283</strong><span class="share">38.8%</span></td><td class="" data-field="task-anchor-uv"><strong class="number">2,154</strong><span class="share">68.3%</span></td><td class="" data-field="task-Diamonds"><strong class="number">1,992,930</strong><span class="share">40.4%</span></td><td class="roi" data-field="taskROI-times"><strong class="number">2.46 倍</strong></td></tr><tr class="" data-key="48"><th scope="row" class="window">48h</th><td class="" data-field="recharge-uv"><strong class="number">517</strong><span class="share">96.6%</span></td><td class="" data-field="recharge-pv"><strong class="number">1,439</strong><span class="share">76.5%</span></td><td class="" data-field="recharge-amount"><strong class="number">11,436.94</strong><span class="share">73.7%</span></td><td class="divider" data-field="gift-uv"><strong class="number">1,355</strong><span class="share">85.2%</span></td><td class="" data-field="gift-pv"><strong class="number">74,576</strong><span class="share">76.0%</span></td><td class="" data-field="gift-amount"><strong class="number">8,750,840</strong><span class="share">68.1%</span></td><td class="divider" data-field="task-pv"><strong class="number">35,980</strong><span class="share">72.4%</span></td><td class="" data-field="task-anchor-uv"><strong class="number">2,811</strong><span class="share">89.2%</span></td><td class="" data-field="task-Diamonds"><strong class="number">3,637,775</strong><span class="share">73.7%</span></td><td class="roi" data-field="taskROI-times"><strong class="number">2.41 倍</strong></td></tr><tr class="total" data-key="72"><th scope="row" class="window">72h</th><td class="" data-field="recharge-uv"><strong class="number">535</strong><span class="share">100.0%</span></td><td class="" data-field="recharge-pv"><strong class="number">1,880</strong><span class="share">100.0%</span></td><td class="" data-field="recharge-amount"><strong class="number">15,522.57</strong><span class="share">100.0%</span></td><td class="divider" data-field="gift-uv"><strong class="number">1,591</strong><span class="share">100.0%</span></td><td class="" data-field="gift-pv"><strong class="number">98,076</strong><span class="share">100.0%</span></td><td class="" data-field="gift-amount"><strong class="number">12,846,980</strong><span class="share">100.0%</span></td><td class="divider" data-field="task-pv"><strong class="number">49,723</strong><span class="share">100.0%</span></td><td class="" data-field="task-anchor-uv"><strong class="number">3,152</strong><span class="share">100.0%</span></td><td class="" data-field="task-Diamonds"><strong class="number">4,936,680</strong><span class="share">100.0%</span></td><td class="roi" data-field="taskROI-times"><strong class="number">2.60 倍</strong></td></tr></tbody><tbody data-path="30 日付费回流"><tr class="" data-key="24"><th class="path-name" scope="rowgroup" rowspan="3">30 日付费回流</th><th scope="row" class="window">24h</th><td class="" data-field="recharge-uv"><strong class="number">427</strong><span class="share">71.0%</span></td><td class="" data-field="recharge-pv"><strong class="number">1,231</strong><span class="share">51.5%</span></td><td class="" data-field="recharge-amount"><strong class="number">7,638.63</strong><span class="share">43.9%</span></td><td class="divider" data-field="gift-uv"><strong class="number">1,158</strong><span class="share">88.7%</span></td><td class="" data-field="gift-pv"><strong class="number">107,765</strong><span class="share">56.2%</span></td><td class="" data-field="gift-amount"><strong class="number">13,372,520</strong><span class="share">55.3%</span></td><td class="divider" data-field="task-pv"><strong class="number">33,158</strong><span class="share">52.4%</span></td><td class="" data-field="task-anchor-uv"><strong class="number">2,791</strong><span class="share">82.5%</span></td><td class="" data-field="task-Diamonds"><strong class="number">3,234,155</strong><span class="share">55.5%</span></td><td class="roi" data-field="taskROI-times"><strong class="number">4.13 倍</strong></td></tr><tr class="" data-key="48"><th scope="row" class="window">48h</th><td class="" data-field="recharge-uv"><strong class="number">532</strong><span class="share">88.5%</span></td><td class="" data-field="recharge-pv"><strong class="number">1,866</strong><span class="share">78.0%</span></td><td class="" data-field="recharge-amount"><strong class="number">12,933.58</strong><span class="share">74.2%</span></td><td class="divider" data-field="gift-uv"><strong class="number">1,248</strong><span class="share">95.6%</span></td><td class="" data-field="gift-pv"><strong class="number">150,674</strong><span class="share">78.6%</span></td><td class="" data-field="gift-amount"><strong class="number">19,896,510</strong><span class="share">82.3%</span></td><td class="divider" data-field="task-pv"><strong class="number">48,679</strong><span class="share">77.0%</span></td><td class="" data-field="task-anchor-uv"><strong class="number">3,151</strong><span class="share">93.1%</span></td><td class="" data-field="task-Diamonds"><strong class="number">4,569,425</strong><span class="share">78.5%</span></td><td class="roi" data-field="taskROI-times"><strong class="number">4.35 倍</strong></td></tr><tr class="total" data-key="72"><th scope="row" class="window">72h</th><td class="" data-field="recharge-uv"><strong class="number">601</strong><span class="share">100.0%</span></td><td class="" data-field="recharge-pv"><strong class="number">2,392</strong><span class="share">100.0%</span></td><td class="" data-field="recharge-amount"><strong class="number">17,419.37</strong><span class="share">100.0%</span></td><td class="divider" data-field="gift-uv"><strong class="number">1,305</strong><span class="share">100.0%</span></td><td class="" data-field="gift-pv"><strong class="number">191,659</strong><span class="share">100.0%</span></td><td class="" data-field="gift-amount"><strong class="number">24,174,375</strong><span class="share">100.0%</span></td><td class="divider" data-field="task-pv"><strong class="number">63,253</strong><span class="share">100.0%</span></td><td class="" data-field="task-anchor-uv"><strong class="number">3,384</strong><span class="share">100.0%</span></td><td class="" data-field="task-Diamonds"><strong class="number">5,823,565</strong><span class="share">100.0%</span></td><td class="roi" data-field="taskROI-times"><strong class="number">4.15 倍</strong></td></tr></tbody></table></div>
+    </div>
+    <div class="subsection">
+      <h3>分段日均</h3>
+      <p class="note">按 26 个入层日计算。任务 PV 用各段去重订单数除以 26。主播 UV 按入层日和分段分别去重主播，再取 26 天平均。百分比为各时段占同一路径、同一指标 72 小时合计的比例。</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="全部实际入层分段日均"><table class="metric-table" aria-label="全部实际入层分段日均"><thead><tr>
+        <th scope="col" rowspan="2" class="align-left">入层路径</th><th scope="col" rowspan="2" class="align-left">时段</th>
+        <th scope="colgroup" colspan="3" class="category charge">充值</th>
+        <th scope="colgroup" colspan="3" class="category gift divider">送礼</th>
+        <th scope="colgroup" colspan="4" class="category task divider">任务</th>
+        </tr><tr><th scope="col" class="">UV（人）</th><th scope="col" class="">PV（笔）</th><th scope="col" class="">金额（USD）</th><th scope="col" class="divider">UV（人）</th><th scope="col" class="">PV（笔）</th><th scope="col" class="">礼物价值（钻）</th><th scope="col" class="divider">任务 PV（笔）</th><th scope="col">主播 UV（人）</th><th scope="col" class="">成本（钻）</th><th scope="col" class="">任务 ROI</th></tr></thead><tbody data-path="新付费转入"><tr class="" data-key="1"><th class="path-name" scope="rowgroup" rowspan="3">新付费转入</th><th scope="row" class="window">前 24h</th><td class="" data-field="recharge-uv"><strong class="number">14.2</strong></td><td class="" data-field="recharge-pv"><strong class="number">31.6</strong></td><td class="" data-field="recharge-amount"><strong class="number">234.01</strong><span class="share">39.2%</span></td><td class="divider" data-field="gift-uv"><strong class="number">41.3</strong></td><td class="" data-field="gift-pv"><strong class="number">1,853.7</strong></td><td class="" data-field="gift-amount"><strong class="number">188,898.1</strong><span class="share">38.2%</span></td><td class="divider" data-field="task-pv"><strong class="number">741.7</strong><span class="share">38.8%</span></td><td class="" data-field="task-anchor-uv"><strong class="number">189.5</strong></td><td class="" data-field="task-Diamonds"><strong class="number">76,651.2</strong><span class="share">40.4%</span></td><td class="roi" data-field="taskROI-times"><strong class="number">2.46 倍</strong></td></tr><tr class="" data-key="2"><th scope="row" class="window">24–48h</th><td class="" data-field="recharge-uv"><strong class="number">11.1</strong></td><td class="" data-field="recharge-pv"><strong class="number">23.7</strong></td><td class="" data-field="recharge-amount"><strong class="number">205.87</strong><span class="share">34.5%</span></td><td class="divider" data-field="gift-uv"><strong class="number">35.8</strong></td><td class="" data-field="gift-pv"><strong class="number">1,014.6</strong></td><td class="" data-field="gift-amount"><strong class="number">147,672.7</strong><span class="share">29.9%</span></td><td class="divider" data-field="task-pv"><strong class="number">642.2</strong><span class="share">33.6%</span></td><td class="" data-field="task-anchor-uv"><strong class="number">169.7</strong></td><td class="" data-field="task-Diamonds"><strong class="number">63,263.3</strong><span class="share">33.3%</span></td><td class="roi" data-field="taskROI-times"><strong class="number">2.33 倍</strong></td></tr><tr class="" data-key="3"><th scope="row" class="window third">48–72h</th><td class="" data-field="recharge-uv"><strong class="number">7.1</strong></td><td class="" data-field="recharge-pv"><strong class="number">17.0</strong></td><td class="" data-field="recharge-amount"><strong class="number">157.14</strong><span class="share">26.3%</span></td><td class="divider" data-field="gift-uv"><strong class="number">34.1</strong></td><td class="" data-field="gift-pv"><strong class="number">903.8</strong></td><td class="" data-field="gift-amount"><strong class="number">157,543.8</strong><span class="share">31.9%</span></td><td class="divider" data-field="task-pv"><strong class="number">528.6</strong><span class="share">27.6%</span></td><td class="" data-field="task-anchor-uv"><strong class="number">142.2</strong></td><td class="" data-field="task-Diamonds"><strong class="number">49,957.9</strong><span class="share">26.3%</span></td><td class="roi" data-field="taskROI-times"><strong class="number">3.15 倍</strong></td></tr></tbody><tbody data-path="30 日付费回流"><tr class="" data-key="1"><th class="path-name" scope="rowgroup" rowspan="3">30 日付费回流</th><th scope="row" class="window">前 24h</th><td class="" data-field="recharge-uv"><strong class="number">16.4</strong></td><td class="" data-field="recharge-pv"><strong class="number">47.3</strong></td><td class="" data-field="recharge-amount"><strong class="number">293.79</strong><span class="share">43.9%</span></td><td class="divider" data-field="gift-uv"><strong class="number">44.5</strong></td><td class="" data-field="gift-pv"><strong class="number">4,144.8</strong></td><td class="" data-field="gift-amount"><strong class="number">514,327.7</strong><span class="share">55.3%</span></td><td class="divider" data-field="task-pv"><strong class="number">1,275.3</strong><span class="share">52.4%</span></td><td class="" data-field="task-anchor-uv"><strong class="number">287.8</strong></td><td class="" data-field="task-Diamonds"><strong class="number">124,390.6</strong><span class="share">55.5%</span></td><td class="roi" data-field="taskROI-times"><strong class="number">4.13 倍</strong></td></tr><tr class="" data-key="2"><th scope="row" class="window">24–48h</th><td class="" data-field="recharge-uv"><strong class="number">10.5</strong></td><td class="" data-field="recharge-pv"><strong class="number">24.4</strong></td><td class="" data-field="recharge-amount"><strong class="number">203.65</strong><span class="share">30.4%</span></td><td class="divider" data-field="gift-uv"><strong class="number">29.2</strong></td><td class="" data-field="gift-pv"><strong class="number">1,650.3</strong></td><td class="" data-field="gift-amount"><strong class="number">250,922.7</strong><span class="share">27.0%</span></td><td class="divider" data-field="task-pv"><strong class="number">597.0</strong><span class="share">24.5%</span></td><td class="" data-field="task-anchor-uv"><strong class="number">160.6</strong></td><td class="" data-field="task-Diamonds"><strong class="number">51,356.5</strong><span class="share">22.9%</span></td><td class="roi" data-field="taskROI-times"><strong class="number">4.89 倍</strong></td></tr><tr class="" data-key="3"><th scope="row" class="window third">48–72h</th><td class="" data-field="recharge-uv"><strong class="number">9.7</strong></td><td class="" data-field="recharge-pv"><strong class="number">20.2</strong></td><td class="" data-field="recharge-amount"><strong class="number">172.53</strong><span class="share">25.8%</span></td><td class="divider" data-field="gift-uv"><strong class="number">28.5</strong></td><td class="" data-field="gift-pv"><strong class="number">1,576.3</strong></td><td class="" data-field="gift-amount"><strong class="number">164,533.3</strong><span class="share">17.7%</span></td><td class="divider" data-field="task-pv"><strong class="number">560.5</strong><span class="share">23.0%</span></td><td class="" data-field="task-anchor-uv"><strong class="number">144.1</strong></td><td class="" data-field="task-Diamonds"><strong class="number">48,236.2</strong><span class="share">21.5%</span></td><td class="roi" data-field="taskROI-times"><strong class="number">3.41 倍</strong></td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="section" id="return-frequency" aria-labelledby="return-frequency-title">
+    <h2 id="return-frequency-title"><span class="module-number">5.</span> 不同回流次数的分段表现</h2>
+    <p class="intro">30 日付费 → 近 3 日付费共 1,455 人、2,070 次。按期内回流次数分组，每次入层独立起算，复充排除触发单。</p>
+    <p class="return-insight"><strong>回流 2 次组贡献了第 3 天复充金额的 48.7%。</strong>在完整观察 72 小时的样本中，这一组第 3 天次均复充为 <strong>3.44 USD</strong>，高于其余三组。各组的次均金额随回流次数有升有降。</p>
+
+    <div class="subsection">
+      <h3>单次回流复充率、次均金额与 ARPPU</h3>
+      <p class="note" id="return-complete-sample">已匹配触发单且可完整观察 72h 的回流共 1,880 次，按 UID 去重后为 1,351 人。各段复充率和次均金额以同组完整回流人次为分母。去重 UV 统计至少有一次完整回流的用户。</p>
+      <p class="note scroll-note">横向滑动可查看 72h ARPPU。</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="完整 72 小时样本的单次回流复充率和次均金额"><table class="metric-table return-comparison" aria-describedby="return-complete-sample return-arppu-basis" aria-label="完整 72 小时样本的单次回流复充率和次均金额"><thead><tr><th scope="col" class="align-left">回流次数</th><th scope="col" class="">完整 72h 人次</th><th scope="col" class="">去重 UV（人）</th><th scope="col" class="">前 24h</th><th scope="col" class="">24–48h</th><th scope="col" class="later-col">48–72h</th><th scope="col" class="">72h 合计</th><th scope="col" class="arppu-column divider">72h ARPPU（USD）</th></tr></thead><tbody><tr data-frequency="1次"><th class="path-name" scope="row">1 次</th><td data-key="eligible">888</td><td data-key="unique-users">888</td><td class="" data-phase="1"><strong class="number">23.3%</strong><span class="detail">3.33 USD / 次</span></td><td class="" data-phase="2"><strong class="number">13.4%</strong><span class="detail">2.85 USD / 次</span></td><td class="later-col" data-phase="3"><strong class="number">13.3%</strong><span class="detail">1.77 USD / 次</span></td><td class="" data-phase="total"><strong class="number">33.8%</strong><span class="detail">7.95 USD / 次</span></td><td class="arppu-column divider" data-key="arppu"><strong class="number">23.53</strong><span class="detail">复充 UV 300 人</span></td></tr><tr data-frequency="2次"><th class="path-name" scope="row">2 次</th><td data-key="eligible">631</td><td data-key="unique-users">339</td><td class="" data-phase="1"><strong class="number">27.9%</strong><span class="detail">4.49 USD / 次</span></td><td class="" data-phase="2"><strong class="number">15.7%</strong><span class="detail">3.02 USD / 次</span></td><td class="later-col" data-phase="3"><strong class="number">16.2%</strong><span class="detail">3.44 USD / 次</span></td><td class="" data-phase="total"><strong class="number">39.9%</strong><span class="detail">10.96 USD / 次</span></td><td class="arppu-column divider" data-key="arppu"><strong class="number">38.43</strong><span class="detail">复充 UV 180 人</span></td></tr><tr data-frequency="3次"><th class="path-name" scope="row">3 次</th><td data-key="eligible">264</td><td data-key="unique-users">97</td><td class="" data-phase="1"><strong class="number">22.7%</strong><span class="detail">2.74 USD / 次</span></td><td class="" data-phase="2"><strong class="number">16.7%</strong><span class="detail">1.88 USD / 次</span></td><td class="later-col" data-phase="3"><strong class="number">14.4%</strong><span class="detail">1.41 USD / 次</span></td><td class="" data-phase="total"><strong class="number">40.2%</strong><span class="detail">6.04 USD / 次</span></td><td class="arppu-column divider" data-key="arppu"><strong class="number">24.89</strong><span class="detail">复充 UV 64 人</span></td></tr><tr data-frequency="4次及以上"><th class="path-name" scope="row">4 次及以上</th><td data-key="eligible">97</td><td data-key="unique-users">27</td><td class="" data-phase="1"><strong class="number">28.9%</strong><span class="detail">3.73 USD / 次</span></td><td class="" data-phase="2"><strong class="number">13.4%</strong><span class="detail">1.73 USD / 次</span></td><td class="later-col" data-phase="3"><strong class="number">11.3%</strong><span class="detail">1.34 USD / 次</span></td><td class="" data-phase="total"><strong class="number">39.2%</strong><span class="detail">6.80 USD / 次</span></td><td class="arppu-column divider" data-key="arppu"><strong class="number">34.70</strong><span class="detail">复充 UV 19 人</span></td></tr></tbody></table></div>
+      <p class="note footnote" id="return-arppu-basis">72h ARPPU = 同组完整 72h 样本的累计复充金额 ÷ 发生正额复充的去重用户数。同一人跨多次回流的有效复充金额加总，复充 UV 只计一人。触发入层的充值单沿用排除口径。</p>
+    </div>
+
+    <div class="subsection">
+      <h3>复充、送礼与任务成本</h3>
+      <p class="note">总量按实际可观察时段计入。各段占比以该频次组、同一指标的 72h 合计为分母。任务 ROI 用同一时段的礼物总价值除以全部实发任务成本。</p>
+      <p class="note scroll-note">横向滑动可查看任务成本和 ROI。</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="不同回流次数下的三段复充、送礼、任务成本及 ROI"><table class="metric-table frequency-table" aria-label="不同回流次数下的三段复充、送礼、任务成本及 ROI"><thead><tr><th scope="col" class="align-left">回流次数</th><th scope="col" class="align-left">入层后时段</th><th scope="col" class="charge">复充金额（USD）</th><th scope="col" class="gift divider">礼物价值（钻）</th><th scope="col" class="task divider">任务成本（钻）</th><th scope="col" class="">其中近 3 日付费（钻）</th><th scope="col" class="task divider">任务 ROI</th></tr></thead><tbody data-frequency="1次"><tr class="" data-phase="1"><th class="path-name" scope="rowgroup" rowspan="4">1 次<span class="population">992 人 · 992 次</span></th><th scope="row" class="window">前 24h</th><td class="" data-key="recharge"><strong class="number">3,373.56</strong><span class="detail">44.3%</span></td><td class="divider" data-key="gift"><strong class="number">5,609,990</strong><span class="detail">58.8%</span></td><td class="divider" data-key="task"><strong class="number">1,495,345</strong><span class="detail">57.4%</span></td><td class="" data-key="nearTask"><strong class="number">1,439,630</strong></td><td class="roi divider" data-key="roi"><strong class="number">3.75 倍</strong></td></tr><tr class="" data-phase="2"><th scope="row" class="window">24–48h</th><td class="" data-key="recharge"><strong class="number">2,630.76</strong><span class="detail">34.6%</span></td><td class="divider" data-key="gift"><strong class="number">2,173,695</strong><span class="detail">22.8%</span></td><td class="divider" data-key="task"><strong class="number">582,885</strong><span class="detail">22.4%</span></td><td class="" data-key="nearTask"><strong class="number">560,635</strong></td><td class="roi divider" data-key="roi"><strong class="number">3.73 倍</strong></td></tr><tr class="" data-phase="3"><th scope="row" class="window third">48–72h</th><td class="" data-key="recharge"><strong class="number">1,609.95</strong><span class="detail">21.1%</span></td><td class="divider" data-key="gift"><strong class="number">1,764,365</strong><span class="detail">18.5%</span></td><td class="divider" data-key="task"><strong class="number">527,015</strong><span class="detail">20.2%</span></td><td class="" data-key="nearTask"><strong class="number">514,440</strong></td><td class="roi divider" data-key="roi"><strong class="number">3.35 倍</strong></td></tr><tr class="band-totals" data-phase="total"><th scope="row" class="window">72h 合计</th><td class="" data-key="recharge"><strong class="number">7,614.27</strong><span class="detail">100.0%</span></td><td class="divider" data-key="gift"><strong class="number">9,548,050</strong><span class="detail">100.0%</span></td><td class="divider" data-key="task"><strong class="number">2,605,245</strong><span class="detail">100.0%</span></td><td class="" data-key="nearTask"><strong class="number">2,514,705</strong></td><td class="roi divider" data-key="roi"><strong class="number">3.66 倍</strong></td></tr></tbody><tbody data-frequency="2次"><tr class="" data-phase="1"><th class="path-name" scope="rowgroup" rowspan="4">2 次<span class="population">339 人 · 678 次</span></th><th scope="row" class="window">前 24h</th><td class="" data-key="recharge"><strong class="number">3,031.12</strong><span class="detail">42.4%</span></td><td class="divider" data-key="gift"><strong class="number">5,287,245</strong><span class="detail">52.4%</span></td><td class="divider" data-key="task"><strong class="number">1,111,770</strong><span class="detail">54.8%</span></td><td class="" data-key="nearTask"><strong class="number">1,071,045</strong></td><td class="roi divider" data-key="roi"><strong class="number">4.76 倍</strong></td></tr><tr class="" data-phase="2"><th scope="row" class="window">24–48h</th><td class="" data-key="recharge"><strong class="number">1,937.31</strong><span class="detail">27.1%</span></td><td class="divider" data-key="gift"><strong class="number">3,320,800</strong><span class="detail">32.9%</span></td><td class="divider" data-key="task"><strong class="number">461,260</strong><span class="detail">22.7%</span></td><td class="" data-key="nearTask"><strong class="number">446,295</strong></td><td class="roi divider" data-key="roi"><strong class="number">7.20 倍</strong></td></tr><tr class="" data-phase="3"><th scope="row" class="window third">48–72h</th><td class="" data-key="recharge"><strong class="number">2,185.34</strong><span class="detail">30.5%</span></td><td class="divider" data-key="gift"><strong class="number">1,479,360</strong><span class="detail">14.7%</span></td><td class="divider" data-key="task"><strong class="number">455,790</strong><span class="detail">22.5%</span></td><td class="" data-key="nearTask"><strong class="number">441,090</strong></td><td class="roi divider" data-key="roi"><strong class="number">3.25 倍</strong></td></tr><tr class="band-totals" data-phase="total"><th scope="row" class="window">72h 合计</th><td class="" data-key="recharge"><strong class="number">7,153.77</strong><span class="detail">100.0%</span></td><td class="divider" data-key="gift"><strong class="number">10,087,405</strong><span class="detail">100.0%</span></td><td class="divider" data-key="task"><strong class="number">2,028,820</strong><span class="detail">100.0%</span></td><td class="" data-key="nearTask"><strong class="number">1,958,430</strong></td><td class="roi divider" data-key="roi"><strong class="number">4.97 倍</strong></td></tr></tbody><tbody data-frequency="3次"><tr class="" data-phase="1"><th class="path-name" scope="rowgroup" rowspan="4">3 次<span class="population">97 人 · 291 次</span></th><th scope="row" class="window">前 24h</th><td class="" data-key="recharge"><strong class="number">844.86</strong><span class="detail">43.3%</span></td><td class="divider" data-key="gift"><strong class="number">1,831,480</strong><span class="detail">54.4%</span></td><td class="divider" data-key="task"><strong class="number">445,800</strong><span class="detail">51.5%</span></td><td class="" data-key="nearTask"><strong class="number">435,290</strong></td><td class="roi divider" data-key="roi"><strong class="number">4.11 倍</strong></td></tr><tr class="" data-phase="2"><th scope="row" class="window">24–48h</th><td class="" data-key="recharge"><strong class="number">544.72</strong><span class="detail">27.9%</span></td><td class="divider" data-key="gift"><strong class="number">701,130</strong><span class="detail">20.8%</span></td><td class="divider" data-key="task"><strong class="number">212,820</strong><span class="detail">24.6%</span></td><td class="" data-key="nearTask"><strong class="number">207,570</strong></td><td class="roi divider" data-key="roi"><strong class="number">3.29 倍</strong></td></tr><tr class="" data-phase="3"><th scope="row" class="window third">48–72h</th><td class="" data-key="recharge"><strong class="number">560.96</strong><span class="detail">28.8%</span></td><td class="divider" data-key="gift"><strong class="number">833,630</strong><span class="detail">24.8%</span></td><td class="divider" data-key="task"><strong class="number">206,740</strong><span class="detail">23.9%</span></td><td class="" data-key="nearTask"><strong class="number">202,700</strong></td><td class="roi divider" data-key="roi"><strong class="number">4.03 倍</strong></td></tr><tr class="band-totals" data-phase="total"><th scope="row" class="window">72h 合计</th><td class="" data-key="recharge"><strong class="number">1,950.53</strong><span class="detail">100.0%</span></td><td class="divider" data-key="gift"><strong class="number">3,366,240</strong><span class="detail">100.0%</span></td><td class="divider" data-key="task"><strong class="number">865,360</strong><span class="detail">100.0%</span></td><td class="" data-key="nearTask"><strong class="number">845,560</strong></td><td class="roi divider" data-key="roi"><strong class="number">3.89 倍</strong></td></tr></tbody><tbody data-frequency="4次及以上"><tr class="" data-phase="1"><th class="path-name" scope="rowgroup" rowspan="4">4 次及以上<span class="population">27 人 · 109 次</span></th><th scope="row" class="window">前 24h</th><td class="" data-key="recharge"><strong class="number">389.10</strong><span class="detail">55.5%</span></td><td class="divider" data-key="gift"><strong class="number">643,805</strong><span class="detail">54.9%</span></td><td class="divider" data-key="task"><strong class="number">181,240</strong><span class="detail">55.9%</span></td><td class="" data-key="nearTask"><strong class="number">174,565</strong></td><td class="roi divider" data-key="roi"><strong class="number">3.55 倍</strong></td></tr><tr class="" data-phase="2"><th scope="row" class="window">24–48h</th><td class="" data-key="recharge"><strong class="number">182.16</strong><span class="detail">26.0%</span></td><td class="divider" data-key="gift"><strong class="number">328,365</strong><span class="detail">28.0%</span></td><td class="divider" data-key="task"><strong class="number">78,305</strong><span class="detail">24.2%</span></td><td class="" data-key="nearTask"><strong class="number">76,550</strong></td><td class="roi divider" data-key="roi"><strong class="number">4.19 倍</strong></td></tr><tr class="" data-phase="3"><th scope="row" class="window third">48–72h</th><td class="" data-key="recharge"><strong class="number">129.54</strong><span class="detail">18.5%</span></td><td class="divider" data-key="gift"><strong class="number">200,510</strong><span class="detail">17.1%</span></td><td class="divider" data-key="task"><strong class="number">64,595</strong><span class="detail">19.9%</span></td><td class="" data-key="nearTask"><strong class="number">64,595</strong></td><td class="roi divider" data-key="roi"><strong class="number">3.10 倍</strong></td></tr><tr class="band-totals" data-phase="total"><th scope="row" class="window">72h 合计</th><td class="" data-key="recharge"><strong class="number">700.80</strong><span class="detail">100.0%</span></td><td class="divider" data-key="gift"><strong class="number">1,172,680</strong><span class="detail">100.0%</span></td><td class="divider" data-key="task"><strong class="number">324,140</strong><span class="detail">100.0%</span></td><td class="" data-key="nearTask"><strong class="number">315,710</strong></td><td class="roi divider" data-key="roi"><strong class="number">3.62 倍</strong></td></tr></tbody></table></div>
+      <p class="note footnote">有 2 次回流未匹配到触发单，这部分回流保留入层、送礼与任务成本，复充指标使用已匹配的回流人次。任务完成明细中标为近 3 日付费的成本单独列出。</p>
+    </div>
+  </section>
+
+  <section class="section" id="return-distribution" aria-labelledby="return-distribution-title">
+    <h2 id="return-distribution-title"><span class="module-number">6.</span> 不同回流次数的累计复充分布</h2>
+    <p class="intro">每人加总样本期内各次回流后 72h 的复充。纳入每次回流都能匹配到触发单的 1,453 人，金额档以 USD 为单位，占比按各回流次数组的有效人数计算。</p>
+    <p class="return-insight">累计复充为 0 USD 的比例，从回流 1 次组的 <strong>66.7%</strong> 到回流 4 次及以上组的 <strong>29.6%</strong>。回流较多的用户累计了更多观察窗口，单次表现见上一模块的完整样本。</p>
+    <p class="note footnote">每位用户只落在一个金额档。以回流 2 次组为例，339 人中有 153 人（45.1%）的窗口累计复充为 0 USD，组内中位数为 0.99 USD。中位数包含 0 USD 的用户。</p>
+    <p class="note scroll-note">横向滑动可查看各金额档和中位数。</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="按回流次数分组的每用户累计复充金额档（USD）"><table class="metric-table return-amounts" aria-label="按回流次数分组的每用户累计复充金额档（USD）"><thead><tr><th scope="col" class="align-left">回流次数</th><th scope="col" class="">有效人数</th><th scope="col" class="low-band">0</th><th scope="col" class="">&gt;0 至 10</th><th scope="col" class="">&gt;10 至 50</th><th scope="col" class="">&gt;50 至 100</th><th scope="col" class="">&gt;100</th><th scope="col" class="median">中位数（USD）</th></tr></thead><tbody><tr data-frequency="1次"><th class="path-name" scope="row">1 次</th><td data-key="eligible">991</td><td class="low-band" data-key="bin0"><strong class="number">661</strong><span class="detail">66.7%</span></td><td class="" data-key="bin1"><strong class="number">199</strong><span class="detail">20.1%</span></td><td class="" data-key="bin2"><strong class="number">92</strong><span class="detail">9.3%</span></td><td class="" data-key="bin3"><strong class="number">26</strong><span class="detail">2.6%</span></td><td class="" data-key="bin4"><strong class="number">13</strong><span class="detail">1.3%</span></td><td class="median" data-key="median"><strong class="number">0.00</strong></td></tr><tr data-frequency="2次"><th class="path-name" scope="row">2 次</th><td data-key="eligible">339</td><td class="low-band" data-key="bin0"><strong class="number">153</strong><span class="detail">45.1%</span></td><td class="" data-key="bin1"><strong class="number">98</strong><span class="detail">28.9%</span></td><td class="" data-key="bin2"><strong class="number">57</strong><span class="detail">16.8%</span></td><td class="" data-key="bin3"><strong class="number">16</strong><span class="detail">4.7%</span></td><td class="" data-key="bin4"><strong class="number">15</strong><span class="detail">4.4%</span></td><td class="median" data-key="median"><strong class="number">0.99</strong></td></tr><tr data-frequency="3次"><th class="path-name" scope="row">3 次</th><td data-key="eligible">96</td><td class="low-band" data-key="bin0"><strong class="number">31</strong><span class="detail">32.3%</span></td><td class="" data-key="bin1"><strong class="number">38</strong><span class="detail">39.6%</span></td><td class="" data-key="bin2"><strong class="number">19</strong><span class="detail">19.8%</span></td><td class="" data-key="bin3"><strong class="number">3</strong><span class="detail">3.1%</span></td><td class="" data-key="bin4"><strong class="number">5</strong><span class="detail">5.2%</span></td><td class="median" data-key="median"><strong class="number">1.98</strong></td></tr><tr data-frequency="4次及以上"><th class="path-name" scope="row">4 次及以上</th><td data-key="eligible">27</td><td class="low-band" data-key="bin0"><strong class="number">8</strong><span class="detail">29.6%</span></td><td class="" data-key="bin1"><strong class="number">9</strong><span class="detail">33.3%</span></td><td class="" data-key="bin2"><strong class="number">6</strong><span class="detail">22.2%</span></td><td class="" data-key="bin3"><strong class="number">2</strong><span class="detail">7.4%</span></td><td class="" data-key="bin4"><strong class="number">2</strong><span class="detail">7.4%</span></td><td class="median" data-key="median"><strong class="number">6.93</strong></td></tr></tbody></table></div>
+  </section>
+
+  <section class="section" id="return-wait" aria-labelledby="return-wait-title">
+    <h2 id="return-wait-title"><span class="module-number">7.</span> 进入 30 日付费后多久回流</h2>
+    <p class="intro">从每次回流前进入 30 日付费的实际时点，算到再次进入近 3 日付费。每 24 小时为 1 天。</p>
+    <figure class="wait-figure" aria-label="进入 30 日付费到实际回流的等待时间分布">
+      <div class="wait-meta"><span>等待时间中位数 <strong>3.78 天</strong></span><span>样本 <strong>2,070 次回流</strong></span></div>
+      <div class="wait-chart"><div class="wait-axis" aria-hidden="true"><span>等待时长</span><span class="wait-ticks"><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span></span><span></span></div><ol class="wait-list"><li class="wait-row" data-episodes="410"><span class="wait-name">不足 1 天</span><span class="wait-track" aria-hidden="true"><span class="wait-fill" style="--fill:49.51691%"></span></span><span class="wait-metric"><span class="wait-count">410 人次</span><strong>19.8%</strong></span></li><li class="wait-row" data-episodes="287"><span class="wait-name">1–不足 2 天</span><span class="wait-track" aria-hidden="true"><span class="wait-fill" style="--fill:34.66184%"></span></span><span class="wait-metric"><span class="wait-count">287 人次</span><strong>13.9%</strong></span></li><li class="wait-row" data-episodes="202"><span class="wait-name">2–不足 3 天</span><span class="wait-track" aria-hidden="true"><span class="wait-fill" style="--fill:24.39614%"></span></span><span class="wait-metric"><span class="wait-count">202 人次</span><strong>9.8%</strong></span></li><li class="wait-row peak" data-episodes="629"><span class="wait-name">3–不足 7 天</span><span class="wait-track" aria-hidden="true"><span class="wait-fill" style="--fill:75.96618%"></span></span><span class="wait-metric"><span class="wait-count">629 人次</span><strong>30.4%</strong></span></li><li class="wait-row" data-episodes="542"><span class="wait-name">7 天及以上</span><span class="wait-track" aria-hidden="true"><span class="wait-fill" style="--fill:65.45894%"></span></span><span class="wait-metric"><span class="wait-count">542 人次</span><strong>26.2%</strong></span></li></ol></div>
+      <figcaption class="note wait-caption">各档占比分母为实际回流人次。3 天及以上回流占 56.6%。</figcaption>
+    </figure>
+  </section>
+
+
+  <section class="section" id="v230-entry-cost" aria-labelledby="v230-entry-cost-title">
+    <h2 id="v230-entry-cost-title"><span class="module-number">8.</span> v2.30 实际进组前的任务成本</h2>
+    <p class="intro" id="v230-entry-scope">SahraChat 阿语区 · 2026 年 11 月 1–30 日。用 v230_label_user_experiment 的实际进组记录，覆盖 3,698 名去重用户。按每天进组名单匹配入组前第 3、2、1 天完成的任务奖励。成本按 1,200 钻折合 1 美元。</p>
+    <div class="entry-filters">
+      <label for="entry-layer">入组分层
+        <select id="entry-layer">
+          <option value="all">全部分层</option>
+          <option value="paid30">30 日付费</option>
+          <option value="over30">超 30 日付费</option>
+          <option value="bigR">大 R</option>
+          <option value="review">其他 / 待核</option>
+        </select>
+      </label>
+      <label for="entry-consume">入组前 3 天累计消费
+        <select id="entry-consume">
+          <option value="all">全部消费</option>
+          <option value="lt100">低于 100 钻</option>
+          <option value="gte100">100 钻及以上</option>
+        </select>
+      </label>
+    </div>
+    <p class="note" id="entry-summary-units">成本单位为 USD。每格上方是 11 月合计，下方是按 30 个入组日计算的日均。</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="进组前三天历史任务成本汇总">
+      <table class="metric-table entry-summary" aria-describedby="v230-entry-scope entry-summary-units">
+        <thead><tr><th scope="col" class="path-name">入组分层</th><th scope="col" class="entry-uv">入组 UV</th><th scope="col">入组前第 3 天</th><th scope="col">入组前第 2 天</th><th scope="col" class="entry-last">入组前第 1 天</th></tr></thead>
+        <tbody>
+          <tr data-layer="paid30"><th scope="row" class="path-name">30 日付费</th><td>2,714</td><td data-lag="3"><strong class="number">1,556.11</strong><span class="entry-daily-mean">51.87</span></td><td data-lag="2"><strong class="number">442.86</strong><span class="entry-daily-mean">14.76</span></td><td class="entry-last" data-lag="1"><strong class="number">385.54</strong><span class="entry-daily-mean">12.85</span></td></tr>
+          <tr data-layer="over30"><th scope="row" class="path-name">超 30 日付费</th><td>900</td><td data-lag="3"><strong class="number">45.90</strong><span class="entry-daily-mean">1.53</span></td><td data-lag="2"><strong class="number">19.91</strong><span class="entry-daily-mean">0.66</span></td><td class="entry-last" data-lag="1"><strong class="number">16.58</strong><span class="entry-daily-mean">0.55</span></td></tr>
+          <tr data-layer="bigR"><th scope="row" class="path-name">大 R</th><td>36</td><td data-lag="3"><strong class="number">7.21</strong><span class="entry-daily-mean">0.24</span></td><td data-lag="2"><strong class="number">4.17</strong><span class="entry-daily-mean">0.14</span></td><td class="entry-last" data-lag="1"><strong class="number">3.20</strong><span class="entry-daily-mean">0.11</span></td></tr>
+          <tr data-layer="review"><th scope="row" class="path-name">其他 / 待核</th><td>48</td><td data-lag="3"><strong class="number">39.68</strong><span class="entry-daily-mean">1.32</span></td><td data-lag="2"><strong class="number">6.75</strong><span class="entry-daily-mean">0.23</span></td><td class="entry-last" data-lag="1"><strong class="number">7.65</strong><span class="entry-daily-mean">0.26</span></td></tr>
+          <tr data-layer="all"><th scope="row" class="path-name">合计</th><td>3,698</td><td data-lag="3"><strong class="number">1,648.90</strong><span class="entry-daily-mean">54.96</span></td><td data-lag="2"><strong class="number">473.70</strong><span class="entry-daily-mean">15.79</span></td><td class="entry-last" data-lag="1"><strong class="number">412.98</strong><span class="entry-daily-mean">13.77</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note footnote" id="entry-cost-share" aria-live="polite">入组前第 3 天占当前筛选结果中三天合计成本的 65.0%。</p>
+    <p class="note stage-scope" id="entry-full-sample">11 月 2–30 日进组的用户中，905 人在入组前一天已满足 2 天条件，尚未满足 3 天条件。这批用户当天的历史任务成本为 <strong>4.19 USD/日</strong>，占这 29 批用户入组前一天成本的 30.4%。</p>
+    <details class="entry-details">
+      <summary>展开 30 天逐日成本</summary>
+      <p class="note">每行固定使用当天进组名单。金额为该批用户在所列日期的实发奖励美元，金额下方是实际任务日期。</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="每日进组及进组前三天任务成本">
+        <table class="metric-table entry-detail-table">
+          <thead><tr><th scope="col" class="path-name">进组日期</th><th scope="col">进组 UV</th><th scope="col">入组前第 3 天</th><th scope="col">入组前第 2 天</th><th scope="col" class="entry-last">入组前第 1 天</th></tr></thead>
+          <tbody>
+            <tr data-entry-date="2026-11-01"><th scope="row" class="path-name">11-01</th><td data-metric="entrants">123</td><td data-lag="3"><strong class="number">83.69</strong><span class="comparison-unit">10-29</span></td><td data-lag="2"><strong class="number">14.02</strong><span class="comparison-unit">10-30</span></td><td class="entry-last" data-lag="1"><strong class="number">12.69</strong><span class="comparison-unit">10-31</span></td></tr>
+            <tr data-entry-date="2026-11-02"><th scope="row" class="path-name">11-02</th><td data-metric="entrants">121</td><td data-lag="3"><strong class="number">64.79</strong><span class="comparison-unit">10-30</span></td><td data-lag="2"><strong class="number">19.81</strong><span class="comparison-unit">10-31</span></td><td class="entry-last" data-lag="1"><strong class="number">15.92</strong><span class="comparison-unit">11-01</span></td></tr>
+            <tr data-entry-date="2026-11-03"><th scope="row" class="path-name">11-03</th><td data-metric="entrants">111</td><td data-lag="3"><strong class="number">57.42</strong><span class="comparison-unit">10-31</span></td><td data-lag="2"><strong class="number">9.82</strong><span class="comparison-unit">11-01</span></td><td class="entry-last" data-lag="1"><strong class="number">12.02</strong><span class="comparison-unit">11-02</span></td></tr>
+            <tr data-entry-date="2026-11-04"><th scope="row" class="path-name">11-04</th><td data-metric="entrants">126</td><td data-lag="3"><strong class="number">71.23</strong><span class="comparison-unit">11-01</span></td><td data-lag="2"><strong class="number">18.14</strong><span class="comparison-unit">11-02</span></td><td class="entry-last" data-lag="1"><strong class="number">13.90</strong><span class="comparison-unit">11-03</span></td></tr>
+            <tr data-entry-date="2026-11-05"><th scope="row" class="path-name">11-05</th><td data-metric="entrants">140</td><td data-lag="3"><strong class="number">72.32</strong><span class="comparison-unit">11-02</span></td><td data-lag="2"><strong class="number">15.84</strong><span class="comparison-unit">11-03</span></td><td class="entry-last" data-lag="1"><strong class="number">17.71</strong><span class="comparison-unit">11-04</span></td></tr>
+            <tr data-entry-date="2026-11-06"><th scope="row" class="path-name">11-06</th><td data-metric="entrants">137</td><td data-lag="3"><strong class="number">84.72</strong><span class="comparison-unit">11-03</span></td><td data-lag="2"><strong class="number">15.30</strong><span class="comparison-unit">11-04</span></td><td class="entry-last" data-lag="1"><strong class="number">17.10</strong><span class="comparison-unit">11-05</span></td></tr>
+            <tr data-entry-date="2026-11-07"><th scope="row" class="path-name">11-07</th><td data-metric="entrants">131</td><td data-lag="3"><strong class="number">84.23</strong><span class="comparison-unit">11-04</span></td><td data-lag="2"><strong class="number">19.64</strong><span class="comparison-unit">11-05</span></td><td class="entry-last" data-lag="1"><strong class="number">16.63</strong><span class="comparison-unit">11-06</span></td></tr>
+            <tr data-entry-date="2026-11-08"><th scope="row" class="path-name">11-08</th><td data-metric="entrants">132</td><td data-lag="3"><strong class="number">80.40</strong><span class="comparison-unit">11-05</span></td><td data-lag="2"><strong class="number">19.23</strong><span class="comparison-unit">11-06</span></td><td class="entry-last" data-lag="1"><strong class="number">20.08</strong><span class="comparison-unit">11-07</span></td></tr>
+            <tr data-entry-date="2026-11-09"><th scope="row" class="path-name">11-09</th><td data-metric="entrants">129</td><td data-lag="3"><strong class="number">84.69</strong><span class="comparison-unit">11-06</span></td><td data-lag="2"><strong class="number">26.21</strong><span class="comparison-unit">11-07</span></td><td class="entry-last" data-lag="1"><strong class="number">17.13</strong><span class="comparison-unit">11-08</span></td></tr>
+            <tr data-entry-date="2026-11-10"><th scope="row" class="path-name">11-10</th><td data-metric="entrants">147</td><td data-lag="3"><strong class="number">89.47</strong><span class="comparison-unit">11-07</span></td><td data-lag="2"><strong class="number">22.40</strong><span class="comparison-unit">11-08</span></td><td class="entry-last" data-lag="1"><strong class="number">15.48</strong><span class="comparison-unit">11-09</span></td></tr>
+            <tr data-entry-date="2026-11-11"><th scope="row" class="path-name">11-11</th><td data-metric="entrants">158</td><td data-lag="3"><strong class="number">66.18</strong><span class="comparison-unit">11-08</span></td><td data-lag="2"><strong class="number">17.80</strong><span class="comparison-unit">11-09</span></td><td class="entry-last" data-lag="1"><strong class="number">14.41</strong><span class="comparison-unit">11-10</span></td></tr>
+            <tr data-entry-date="2026-11-12"><th scope="row" class="path-name">11-12</th><td data-metric="entrants">144</td><td data-lag="3"><strong class="number">80.98</strong><span class="comparison-unit">11-09</span></td><td data-lag="2"><strong class="number">12.48</strong><span class="comparison-unit">11-10</span></td><td class="entry-last" data-lag="1"><strong class="number">10.54</strong><span class="comparison-unit">11-11</span></td></tr>
+            <tr data-entry-date="2026-11-13"><th scope="row" class="path-name">11-13</th><td data-metric="entrants">129</td><td data-lag="3"><strong class="number">71.45</strong><span class="comparison-unit">11-10</span></td><td data-lag="2"><strong class="number">18.68</strong><span class="comparison-unit">11-11</span></td><td class="entry-last" data-lag="1"><strong class="number">20.51</strong><span class="comparison-unit">11-12</span></td></tr>
+            <tr data-entry-date="2026-11-14"><th scope="row" class="path-name">11-14</th><td data-metric="entrants">133</td><td data-lag="3"><strong class="number">80.99</strong><span class="comparison-unit">11-11</span></td><td data-lag="2"><strong class="number">19.66</strong><span class="comparison-unit">11-12</span></td><td class="entry-last" data-lag="1"><strong class="number">15.49</strong><span class="comparison-unit">11-13</span></td></tr>
+            <tr data-entry-date="2026-11-15"><th scope="row" class="path-name">11-15</th><td data-metric="entrants">130</td><td data-lag="3"><strong class="number">78.15</strong><span class="comparison-unit">11-12</span></td><td data-lag="2"><strong class="number">13.01</strong><span class="comparison-unit">11-13</span></td><td class="entry-last" data-lag="1"><strong class="number">11.22</strong><span class="comparison-unit">11-14</span></td></tr>
+            <tr data-entry-date="2026-11-16"><th scope="row" class="path-name">11-16</th><td data-metric="entrants">130</td><td data-lag="3"><strong class="number">64.12</strong><span class="comparison-unit">11-13</span></td><td data-lag="2"><strong class="number">14.69</strong><span class="comparison-unit">11-14</span></td><td class="entry-last" data-lag="1"><strong class="number">12.48</strong><span class="comparison-unit">11-15</span></td></tr>
+            <tr data-entry-date="2026-11-17"><th scope="row" class="path-name">11-17</th><td data-metric="entrants">116</td><td data-lag="3"><strong class="number">43.81</strong><span class="comparison-unit">11-14</span></td><td data-lag="2"><strong class="number">16.28</strong><span class="comparison-unit">11-15</span></td><td class="entry-last" data-lag="1"><strong class="number">13.05</strong><span class="comparison-unit">11-16</span></td></tr>
+            <tr data-entry-date="2026-11-18"><th scope="row" class="path-name">11-18</th><td data-metric="entrants">113</td><td data-lag="3"><strong class="number">49.97</strong><span class="comparison-unit">11-15</span></td><td data-lag="2"><strong class="number">24.15</strong><span class="comparison-unit">11-16</span></td><td class="entry-last" data-lag="1"><strong class="number">17.65</strong><span class="comparison-unit">11-17</span></td></tr>
+            <tr data-entry-date="2026-11-19"><th scope="row" class="path-name">11-19</th><td data-metric="entrants">115</td><td data-lag="3"><strong class="number">43.16</strong><span class="comparison-unit">11-16</span></td><td data-lag="2"><strong class="number">10.77</strong><span class="comparison-unit">11-17</span></td><td class="entry-last" data-lag="1"><strong class="number">8.78</strong><span class="comparison-unit">11-18</span></td></tr>
+            <tr data-entry-date="2026-11-20"><th scope="row" class="path-name">11-20</th><td data-metric="entrants">93</td><td data-lag="3"><strong class="number">22.25</strong><span class="comparison-unit">11-17</span></td><td data-lag="2"><strong class="number">7.45</strong><span class="comparison-unit">11-18</span></td><td class="entry-last" data-lag="1"><strong class="number">9.52</strong><span class="comparison-unit">11-19</span></td></tr>
+            <tr data-entry-date="2026-11-21"><th scope="row" class="path-name">11-21</th><td data-metric="entrants">113</td><td data-lag="3"><strong class="number">16.33</strong><span class="comparison-unit">11-18</span></td><td data-lag="2"><strong class="number">10.10</strong><span class="comparison-unit">11-19</span></td><td class="entry-last" data-lag="1"><strong class="number">10.34</strong><span class="comparison-unit">11-20</span></td></tr>
+            <tr data-entry-date="2026-11-22"><th scope="row" class="path-name">11-22</th><td data-metric="entrants">126</td><td data-lag="3"><strong class="number">23.43</strong><span class="comparison-unit">11-19</span></td><td data-lag="2"><strong class="number">9.54</strong><span class="comparison-unit">11-20</span></td><td class="entry-last" data-lag="1"><strong class="number">10.37</strong><span class="comparison-unit">11-21</span></td></tr>
+            <tr data-entry-date="2026-11-23"><th scope="row" class="path-name">11-23</th><td data-metric="entrants">105</td><td data-lag="3"><strong class="number">26.65</strong><span class="comparison-unit">11-20</span></td><td data-lag="2"><strong class="number">13.32</strong><span class="comparison-unit">11-21</span></td><td class="entry-last" data-lag="1"><strong class="number">12.02</strong><span class="comparison-unit">11-22</span></td></tr>
+            <tr data-entry-date="2026-11-24"><th scope="row" class="path-name">11-24</th><td data-metric="entrants">121</td><td data-lag="3"><strong class="number">33.12</strong><span class="comparison-unit">11-21</span></td><td data-lag="2"><strong class="number">18.19</strong><span class="comparison-unit">11-22</span></td><td class="entry-last" data-lag="1"><strong class="number">10.79</strong><span class="comparison-unit">11-23</span></td></tr>
+            <tr data-entry-date="2026-11-25"><th scope="row" class="path-name">11-25</th><td data-metric="entrants">99</td><td data-lag="3"><strong class="number">26.73</strong><span class="comparison-unit">11-22</span></td><td data-lag="2"><strong class="number">17.60</strong><span class="comparison-unit">11-23</span></td><td class="entry-last" data-lag="1"><strong class="number">10.91</strong><span class="comparison-unit">11-24</span></td></tr>
+            <tr data-entry-date="2026-11-26"><th scope="row" class="path-name">11-26</th><td data-metric="entrants">118</td><td data-lag="3"><strong class="number">33.48</strong><span class="comparison-unit">11-23</span></td><td data-lag="2"><strong class="number">17.09</strong><span class="comparison-unit">11-24</span></td><td class="entry-last" data-lag="1"><strong class="number">17.53</strong><span class="comparison-unit">11-25</span></td></tr>
+            <tr data-entry-date="2026-11-27"><th scope="row" class="path-name">11-27</th><td data-metric="entrants">125</td><td data-lag="3"><strong class="number">29.69</strong><span class="comparison-unit">11-24</span></td><td data-lag="2"><strong class="number">10.26</strong><span class="comparison-unit">11-25</span></td><td class="entry-last" data-lag="1"><strong class="number">9.75</strong><span class="comparison-unit">11-26</span></td></tr>
+            <tr data-entry-date="2026-11-28"><th scope="row" class="path-name">11-28</th><td data-metric="entrants">125</td><td data-lag="3"><strong class="number">36.41</strong><span class="comparison-unit">11-25</span></td><td data-lag="2"><strong class="number">16.89</strong><span class="comparison-unit">11-26</span></td><td class="entry-last" data-lag="1"><strong class="number">13.23</strong><span class="comparison-unit">11-27</span></td></tr>
+            <tr data-entry-date="2026-11-29"><th scope="row" class="path-name">11-29</th><td data-metric="entrants">110</td><td data-lag="3"><strong class="number">29.91</strong><span class="comparison-unit">11-26</span></td><td data-lag="2"><strong class="number">10.25</strong><span class="comparison-unit">11-27</span></td><td class="entry-last" data-lag="1"><strong class="number">16.96</strong><span class="comparison-unit">11-28</span></td></tr>
+            <tr data-entry-date="2026-11-30"><th scope="row" class="path-name">11-30</th><td data-metric="entrants">98</td><td data-lag="3"><strong class="number">19.13</strong><span class="comparison-unit">11-27</span></td><td data-lag="2"><strong class="number">15.08</strong><span class="comparison-unit">11-28</span></td><td class="entry-last" data-lag="1"><strong class="number">8.77</strong><span class="comparison-unit">11-29</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <p class="note footnote">分层按 BI 分层历史还原到入组时间。124 人缺少具体变更时刻，采用入组日与前一日一致的标签。另有 48 人的历史标签属于其他分层或缺少足够记录，计入「其他 / 待核」。</p>
+    <p class="note footnote">消费按 BI 日期回看入组前 3 个完整自然日。10 日入组即统计 7–9 日，累计实际扣钻消费和游戏下注。消费分档为历史回算，线上入组资格需按大区日界及入组时消费记录核对。</p>
+    <p class="source-links">
+      <a href="https://data-platform.aopacloud.live/bi/#/report/20495">实验数据</a>
+      <a href="https://data-platform.aopacloud.live/bi/#/report/21000">分层历史</a>
+      <a href="https://data-platform.aopacloud.live/bi/#/report/15468">消费数据</a>
+      <a href="https://data-platform.aopacloud.live/bi/#/report/15988">任务完成明细</a>
+    </p>
+    <script type="application/json" id="entry-filter-data">{"labels":{"paid30":"30 日付费","over30":"超 30 日付费","bigR":"大 R","review":"其他 / 待核","all":"合计"},"dateColumns":[["2026-11-01","10-29","10-30","10-31"],["2026-11-02","10-30","10-31","11-01"],["2026-11-03","10-31","11-01","11-02"],["2026-11-04","11-01","11-02","11-03"],["2026-11-05","11-02","11-03","11-04"],["2026-11-06","11-03","11-04","11-05"],["2026-11-07","11-04","11-05","11-06"],["2026-11-08","11-05","11-06","11-07"],["2026-11-09","11-06","11-07","11-08"],["2026-11-10","11-07","11-08","11-09"],["2026-11-11","11-08","11-09","11-10"],["2026-11-12","11-09","11-10","11-11"],["2026-11-13","11-10","11-11","11-12"],["2026-11-14","11-11","11-12","11-13"],["2026-11-15","11-12","11-13","11-14"],["2026-11-16","11-13","11-14","11-15"],["2026-11-17","11-14","11-15","11-16"],["2026-11-18","11-15","11-16","11-17"],["2026-11-19","11-16","11-17","11-18"],["2026-11-20","11-17","11-18","11-19"],["2026-11-21","11-18","11-19","11-20"],["2026-11-22","11-19","11-20","11-21"],["2026-11-23","11-20","11-21","11-22"],["2026-11-24","11-21","11-22","11-23"],["2026-11-25","11-22","11-23","11-24"],["2026-11-26","11-23","11-24","11-25"],["2026-11-27","11-24","11-25","11-26"],["2026-11-28","11-25","11-26","11-27"],["2026-11-29","11-26","11-27","11-28"],["2026-11-30","11-27","11-28","11-29"]],"filterData":{"all":{"paid30":{"users":2714,"total":["1,556.11","442.86","385.54"],"mean":["51.87","14.76","12.85"],"thirdShare":"65.3%","daily":[[89,"74.93","12.10","10.81"],[98,"61.88","19.19","15.34"],[81,"56.61","9.65","11.67"],[90,"67.12","16.92","12.27"],[112,"67.03","15.33","17.20"],[113,"81.76","13.23","15.99"],[100,"77.50","17.12","15.15"],[101,"78.14","18.26","18.82"],[85,"75.89","23.31","15.34"],[117,"84.53","21.67","14.87"],[117,"62.06","17.59","12.66"],[108,"77.40","12.13","10.38"],[98,"64.95","17.32","19.70"],[100,"74.46","18.87","14.71"],[102,"75.89","11.81","11.11"],[84,"60.88","13.90","11.46"],[74,"43.27","15.14","12.55"],[77,"44.37","22.69","15.28"],[79,"41.03","10.18","8.25"],[59,"22.03","7.39","9.46"],[73,"15.22","9.63","9.87"],[93,"23.35","9.08","9.58"],[80,"26.11","13.32","12.02"],[90,"31.18","16.82","9.72"],[70,"25.92","16.66","10.02"],[100,"33.00","16.62","17.06"],[89,"29.03","9.79","9.75"],[89,"34.56","14.58","10.64"],[80,"28.56","9.42","15.65"],[66,"17.42","13.16","8.24"]]},"over30":{"users":900,"total":["45.90","19.91","16.58"],"mean":["1.53","0.66","0.55"],"thirdShare":"55.7%","daily":[[27,"1.13","1.11","0.85"],[16,"0.42","0.00","0.00"],[28,"0.81","0.18","0.36"],[35,"4.10","1.22","1.62"],[23,"0.00","0.05","0.00"],[19,"1.42","1.65","0.59"],[26,"4.22","1.45","0.65"],[30,"1.62","0.94","0.86"],[37,"2.36","0.98","0.47"],[27,"1.38","0.60","0.45"],[39,"2.22","0.16","0.76"],[31,"0.90","0.18","0.00"],[29,"2.08","0.78","0.42"],[30,"3.75","0.00","0.66"],[26,"0.77","0.95","0.11"],[43,"3.25","0.80","0.89"],[41,"0.54","1.14","0.50"],[35,"5.60","1.46","2.37"],[35,"2.13","0.59","0.52"],[33,"0.22","0.05","0.05"],[38,"1.11","0.47","0.47"],[33,"0.08","0.46","0.79"],[25,"0.54","0.00","0.00"],[29,"1.48","1.01","0.71"],[28,"0.42","0.47","0.47"],[17,"0.47","0.47","0.47"],[34,"0.19","0.00","0.00"],[28,"1.00","0.92","0.80"],[27,"0.49","0.36","0.36"],[31,"1.23","1.45","0.36"]]},"bigR":{"users":36,"total":["7.21","4.17","3.20"],"mean":["0.24","0.14","0.11"],"thirdShare":"49.5%","daily":[[4,"1.48","0.72","0.65"],[3,"0.12","0.12","0.12"],[0,"0.00","0.00","0.00"],[1,"0.00","0.00","0.00"],[3,"0.55","0.25","0.00"],[1,"0.00","0.00","0.00"],[1,"0.00","0.00","0.00"],[1,"0.63","0.02","0.40"],[2,"2.71","0.72","0.25"],[1,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[2,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[2,"0.00","0.00","0.12"],[1,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[1,"0.00","0.00","0.00"],[1,"0.00","0.00","0.00"],[2,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[1,"0.00","0.00","0.00"],[1,"0.40","0.47","0.42"],[1,"0.00","0.00","0.00"],[1,"0.00","0.00","0.00"],[4,"0.84","1.39","1.07"],[1,"0.00","0.00","0.00"],[1,"0.47","0.47","0.16"]]},"review":{"users":48,"total":["39.68","6.75","7.65"],"mean":["1.32","0.23","0.26"],"thirdShare":"73.4%","daily":[[3,"6.15","0.09","0.38"],[4,"2.37","0.50","0.45"],[2,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[2,"4.74","0.20","0.51"],[4,"1.54","0.42","0.52"],[4,"2.51","1.07","0.83"],[0,"0.00","0.00","0.00"],[5,"3.73","1.20","1.07"],[2,"3.56","0.13","0.16"],[2,"1.90","0.05","1.00"],[3,"2.68","0.16","0.16"],[2,"4.42","0.58","0.40"],[3,"2.78","0.79","0.12"],[2,"1.50","0.25","0.00"],[1,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[1,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[1,"0.47","0.36","0.36"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[1,"0.47","0.47","0.00"],[4,"0.00","0.00","0.72"],[2,"0.86","0.47","0.95"],[0,"0.00","0.00","0.00"]]},"all":{"users":3698,"total":["1,648.90","473.70","412.98"],"mean":["54.96","15.79","13.77"],"thirdShare":"65.0%","daily":[[123,"83.69","14.02","12.69"],[121,"64.79","19.81","15.92"],[111,"57.42","9.82","12.02"],[126,"71.23","18.14","13.90"],[140,"72.32","15.84","17.71"],[137,"84.72","15.30","17.10"],[131,"84.23","19.64","16.63"],[132,"80.40","19.23","20.08"],[129,"84.69","26.21","17.13"],[147,"89.47","22.40","15.48"],[158,"66.18","17.80","14.41"],[144,"80.98","12.48","10.54"],[129,"71.45","18.68","20.51"],[133,"80.99","19.66","15.49"],[130,"78.15","13.01","11.22"],[130,"64.12","14.69","12.48"],[116,"43.81","16.28","13.05"],[113,"49.97","24.15","17.65"],[115,"43.16","10.77","8.78"],[93,"22.25","7.45","9.52"],[113,"16.33","10.10","10.34"],[126,"23.43","9.54","10.37"],[105,"26.65","13.32","12.02"],[121,"33.12","18.19","10.79"],[99,"26.73","17.60","10.91"],[118,"33.48","17.09","17.53"],[125,"29.69","10.26","9.75"],[125,"36.41","16.89","13.23"],[110,"29.91","10.25","16.96"],[98,"19.13","15.08","8.77"]]}},"lt100":{"paid30":{"users":1435,"total":["253.58","172.12","154.82"],"mean":["8.45","5.74","5.16"],"thirdShare":"43.7%","daily":[[40,"2.61","0.58","1.99"],[44,"7.82","7.17","5.44"],[36,"6.89","5.91","5.12"],[28,"5.14","3.47","3.85"],[43,"8.16","2.01","5.10"],[37,"3.36","4.22","4.22"],[42,"8.20","4.51","4.79"],[35,"10.37","6.88","8.34"],[23,"4.54","2.68","1.77"],[50,"14.64","7.83","5.63"],[47,"5.11","2.03","1.96"],[45,"5.51","2.95","2.99"],[36,"5.69","2.22","4.04"],[32,"9.57","6.60","5.35"],[37,"10.71","1.19","1.50"],[34,"4.68","3.10","2.25"],[34,"4.94","3.69","3.68"],[42,"6.58","9.03","4.54"],[52,"8.52","4.93","3.39"],[46,"6.81","4.68","4.25"],[60,"9.52","7.52","7.58"],[74,"4.88","5.89","5.45"],[70,"17.50","10.90","10.16"],[69,"14.43","11.44","6.27"],[50,"7.37","7.41","5.45"],[82,"21.82","13.87","12.60"],[70,"11.41","8.11","7.25"],[67,"7.62","7.75","5.80"],[59,"11.92","4.76","9.84"],[51,"7.27","8.79","4.21"]]},"over30":{"users":783,"total":["7.32","5.39","3.75"],"mean":["0.24","0.18","0.13"],"thirdShare":"44.5%","daily":[[21,"0.02","0.00","0.00"],[15,"0.00","0.00","0.00"],[23,"0.00","0.00","0.00"],[27,"0.85","0.14","0.70"],[23,"0.00","0.05","0.00"],[13,"0.47","0.00","0.00"],[18,"0.05","0.00","0.00"],[27,"0.74","0.47","0.39"],[29,"0.00","0.00","0.00"],[21,"0.00","0.00","0.00"],[30,"0.00","0.00","0.00"],[26,"0.00","0.00","0.00"],[22,"0.00","0.00","0.00"],[21,"0.00","0.00","0.00"],[23,"0.00","0.00","0.00"],[37,"0.40","0.16","0.16"],[36,"0.07","0.07","0.00"],[27,"0.00","0.05","0.00"],[30,"0.05","0.12","0.05"],[31,"0.16","0.05","0.05"],[35,"0.29","0.00","0.00"],[32,"0.00","0.00","0.00"],[24,"0.00","0.00","0.00"],[28,"0.89","0.95","0.29"],[28,"0.42","0.47","0.47"],[17,"0.47","0.47","0.47"],[34,"0.19","0.00","0.00"],[28,"1.00","0.92","0.80"],[26,"0.00","0.00","0.00"],[31,"1.23","1.45","0.36"]]},"bigR":{"users":29,"total":["1.71","2.33","2.05"],"mean":["0.06","0.08","0.07"],"thirdShare":"28.1%","daily":[[2,"0.00","0.00","0.40"],[2,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[1,"0.00","0.00","0.00"],[2,"0.00","0.00","0.00"],[1,"0.00","0.00","0.00"],[1,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[1,"0.00","0.00","0.00"],[1,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[2,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[1,"0.00","0.00","0.00"],[1,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[1,"0.00","0.00","0.00"],[1,"0.00","0.00","0.00"],[2,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[1,"0.00","0.00","0.00"],[1,"0.40","0.47","0.42"],[1,"0.00","0.00","0.00"],[1,"0.00","0.00","0.00"],[4,"0.84","1.39","1.07"],[1,"0.00","0.00","0.00"],[1,"0.47","0.47","0.16"]]},"review":{"users":21,"total":["5.06","2.95","3.21"],"mean":["0.17","0.10","0.11"],"thirdShare":"45.1%","daily":[[1,"0.05","0.00","0.00"],[1,"0.07","0.00","0.00"],[2,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[1,"0.12","0.00","0.00"],[3,"2.31","1.07","0.83"],[0,"0.00","0.00","0.00"],[2,"0.73","0.42","0.60"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[2,"0.37","0.16","0.16"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[1,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[1,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[1,"0.47","0.36","0.36"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[1,"0.47","0.47","0.00"],[4,"0.00","0.00","0.72"],[1,"0.47","0.47","0.52"],[0,"0.00","0.00","0.00"]]},"all":{"users":2268,"total":["267.67","182.79","163.84"],"mean":["8.92","6.09","5.46"],"thirdShare":"43.6%","daily":[[64,"2.69","0.58","2.39"],[62,"7.89","7.17","5.44"],[61,"6.89","5.91","5.12"],[56,"5.99","3.60","4.54"],[68,"8.16","2.06","5.10"],[52,"3.95","4.22","4.22"],[64,"10.56","5.58","5.62"],[62,"11.10","7.35","8.72"],[55,"5.28","3.09","2.37"],[72,"14.64","7.83","5.63"],[77,"5.11","2.03","1.96"],[75,"5.88","3.11","3.15"],[58,"5.69","2.22","4.04"],[53,"9.57","6.60","5.35"],[60,"10.71","1.19","1.50"],[73,"5.08","3.27","2.41"],[71,"5.00","3.76","3.68"],[70,"6.58","9.09","4.54"],[83,"8.57","5.05","3.45"],[78,"6.97","4.73","4.31"],[97,"9.81","7.52","7.58"],[106,"4.88","5.89","5.45"],[94,"17.50","10.90","10.16"],[99,"15.79","12.75","6.92"],[79,"8.18","8.35","6.35"],[100,"22.29","14.34","13.08"],[106,"12.07","8.58","7.25"],[103,"9.47","10.06","8.40"],[87,"12.39","5.23","10.37"],[83,"8.98","10.72","4.74"]]}},"gte100":{"paid30":{"users":1279,"total":["1,302.54","270.75","230.72"],"mean":["43.42","9.02","7.69"],"thirdShare":"72.2%","daily":[[49,"72.32","11.52","8.82"],[54,"54.06","12.02","9.90"],[45,"49.72","3.73","6.54"],[62,"61.99","13.45","8.42"],[69,"58.87","13.32","12.10"],[76,"78.40","9.00","11.77"],[58,"69.30","12.61","10.35"],[66,"67.77","11.38","10.49"],[62,"71.35","20.64","13.58"],[67,"69.89","13.84","9.23"],[70,"56.95","15.56","10.70"],[63,"71.89","9.18","7.38"],[62,"59.26","15.09","15.66"],[68,"64.89","12.27","9.36"],[65,"65.18","10.62","9.61"],[50,"56.20","10.79","9.21"],[40,"38.33","11.45","8.87"],[35,"37.80","13.66","10.74"],[27,"32.52","5.24","4.86"],[13,"15.22","2.71","5.21"],[13,"5.70","2.11","2.28"],[19,"18.48","3.19","4.12"],[10,"8.61","2.42","1.87"],[21,"16.74","5.38","3.45"],[20,"18.55","9.25","4.57"],[18,"11.18","2.75","4.45"],[19,"17.62","1.68","2.50"],[22,"26.94","6.83","4.83"],[21,"16.64","4.66","5.80"],[15,"10.15","4.37","4.03"]]},"over30":{"users":117,"total":["38.59","14.52","12.82"],"mean":["1.29","0.48","0.43"],"thirdShare":"58.5%","daily":[[6,"1.10","1.11","0.85"],[1,"0.42","0.00","0.00"],[5,"0.81","0.18","0.36"],[8,"3.25","1.08","0.93"],[0,"0.00","0.00","0.00"],[6,"0.95","1.65","0.59"],[8,"4.17","1.45","0.65"],[3,"0.89","0.47","0.47"],[8,"2.36","0.98","0.47"],[6,"1.38","0.60","0.45"],[9,"2.22","0.16","0.76"],[5,"0.90","0.18","0.00"],[7,"2.08","0.78","0.42"],[9,"3.75","0.00","0.66"],[3,"0.77","0.95","0.11"],[6,"2.85","0.63","0.72"],[5,"0.47","1.07","0.50"],[8,"5.60","1.41","2.37"],[5,"2.08","0.47","0.47"],[2,"0.05","0.00","0.00"],[3,"0.82","0.47","0.47"],[1,"0.08","0.46","0.79"],[1,"0.54","0.00","0.00"],[1,"0.59","0.05","0.42"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[1,"0.49","0.36","0.36"],[0,"0.00","0.00","0.00"]]},"bigR":{"users":7,"total":["5.50","1.84","1.15"],"mean":["0.18","0.06","0.04"],"thirdShare":"64.8%","daily":[[2,"1.48","0.72","0.25"],[1,"0.12","0.12","0.12"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[1,"0.55","0.25","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[1,"0.63","0.02","0.40"],[1,"2.71","0.72","0.25"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[1,"0.00","0.00","0.12"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"]]},"review":{"users":27,"total":["34.61","3.80","4.44"],"mean":["1.15","0.13","0.15"],"thirdShare":"80.8%","daily":[[2,"6.09","0.09","0.38"],[3,"2.30","0.50","0.45"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[2,"4.74","0.20","0.51"],[3,"1.42","0.42","0.52"],[1,"0.20","0.00","0.00"],[0,"0.00","0.00","0.00"],[3,"3.00","0.78","0.47"],[2,"3.56","0.13","0.16"],[2,"1.90","0.05","1.00"],[1,"2.31","0.00","0.00"],[2,"4.42","0.58","0.40"],[3,"2.78","0.79","0.12"],[2,"1.50","0.25","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[0,"0.00","0.00","0.00"],[1,"0.39","0.00","0.43"],[0,"0.00","0.00","0.00"]]},"all":{"users":1430,"total":["1,381.24","290.91","249.13"],"mean":["46.04","9.70","8.30"],"thirdShare":"71.9%","daily":[[59,"81.00","13.45","10.30"],[59,"56.90","12.65","10.48"],[50,"50.53","3.91","6.90"],[70,"65.24","14.54","9.35"],[72,"64.16","13.78","12.61"],[85,"80.76","11.07","12.88"],[67,"73.67","14.06","11.01"],[70,"69.29","11.88","11.36"],[74,"79.41","23.12","14.77"],[75,"74.83","14.57","9.85"],[81,"61.07","15.78","12.45"],[69,"75.10","9.37","7.38"],[71,"65.75","16.45","16.47"],[80,"71.42","13.06","10.14"],[70,"67.44","11.82","9.72"],[57,"59.04","11.42","10.06"],[45,"38.80","12.52","9.37"],[43,"43.39","15.07","13.11"],[32,"34.59","5.71","5.33"],[15,"15.28","2.71","5.21"],[16,"6.52","2.58","2.75"],[20,"18.56","3.65","4.91"],[11,"9.15","2.42","1.87"],[22,"17.33","5.44","3.87"],[20,"18.55","9.25","4.57"],[18,"11.18","2.75","4.45"],[19,"17.62","1.68","2.50"],[22,"26.94","6.83","4.83"],[23,"17.52","5.02","6.60"],[15,"10.15","4.37","4.03"]]}}}}</script>
+    <script>
+(() => {
+  const section = document.querySelector('#v230-entry-cost');
+  const data = JSON.parse(section.querySelector('#entry-filter-data').textContent);
+  const layerFilter = section.querySelector('#entry-layer');
+  const consumeFilter = section.querySelector('#entry-consume');
+  const summary = section.querySelector('.entry-summary tbody');
+  const detail = section.querySelector('.entry-detail-table tbody');
+  const share = section.querySelector('#entry-cost-share');
+  const note = section.querySelector('#entry-full-sample');
+  const count = new Intl.NumberFormat('en-US');
+  const lags = ['3', '2', '1'];
+
+  function createCell(tag, content, className = '') {
+    const cell = document.createElement(tag);
+    cell.className = className;
+    cell.textContent = content;
+    return cell;
+  }
+
+  function summaryRow(key, values) {
+    const row = document.createElement('tr');
+    row.dataset.layer = key;
+    const label = createCell('th', data.labels[key], 'path-name');
+    label.scope = 'row';
+    row.append(label, createCell('td', count.format(values.users)));
+    for (const [index, lag] of lags.entries()) {
+      const cell = createCell('td', '', lag === '1' ? 'entry-last' : '');
+      cell.dataset.lag = lag;
+      cell.append(createCell('strong', values.total[index], 'number'),
+                  createCell('span', values.mean[index], 'entry-daily-mean'));
+      row.append(cell);
+    }
+    return row;
+  }
+
+  function dailyRow(values, index) {
+    const [date, ...taskDates] = data.dateColumns[index];
+    const [users, ...costs] = values;
+    const row = document.createElement('tr');
+    row.dataset.entryDate = date;
+    const label = createCell('th', date.slice(5), 'path-name');
+    label.scope = 'row';
+    const userCell = createCell('td', count.format(users));
+    userCell.dataset.metric = 'entrants';
+    row.append(label, userCell);
+    for (const [index, lag] of lags.entries()) {
+      const cell = createCell('td', '', lag === '1' ? 'entry-last' : '');
+      cell.dataset.lag = lag;
+      cell.append(createCell('strong', costs[index], 'number'),
+                  createCell('span', taskDates[index], 'comparison-unit'));
+      row.append(cell);
+    }
+    return row;
+  }
+
+  function render() {
+    const layer = layerFilter.value;
+    const consumption = consumeFilter.value;
+    const group = data.filterData[consumption];
+    const keys = layer === 'all' ? Object.keys(data.labels) : [layer];
+    const chosen = group[layer];
+    summary.replaceChildren(...keys.map(key => summaryRow(key, group[key])));
+    detail.replaceChildren(...chosen.daily.map(dailyRow));
+    share.textContent = chosen.thirdShare
+      ? '入组前第 3 天占当前筛选结果中三天合计成本的 ' + chosen.thirdShare + '。'
+      : '当前筛选下三天合计任务成本为 0。';
+    note.hidden = layer !== 'all' || consumption !== 'all';
+  }
+
+  layerFilter.addEventListener('change', render);
+  consumeFilter.addEventListener('change', render);
+})();
+    </script>
+  </section>
+
+  <section class="section" id="method" aria-labelledby="method-title">
+    <h2 id="method-title"><span class="module-number">9.</span> 统计口径</h2>
+    <ul class="footnotes">
+      <li><strong>起止时间。</strong>按秒级标签变更时间起算，正好第 24、48、72 小时的行为纳入该累计窗口。注册满 30 天时提前截止。全部入层口径中，后一次实际入层同时结束前一次的归属窗口。</li>
+      <li><strong>充值。</strong>按成功充值订单去重，金额用毛额 USD。排除匹配到的触发入层订单。回流按变更时点前后 5 分钟最接近的订单匹配。全部入层中有 4 次未匹配到触发单，只纳入送礼和任务成本。示例中，11 号回流的那笔排除，12 号复充距入层不超过 24 小时则归入新一轮的前 24 小时。</li>
+      <li><strong>送礼和任务。</strong>礼物价值用总面值（钻），含背包礼物。任务成本按目标用户、完成时间和奖励订单汇总实际发放的 Diamonds。行为和奖励统计涵盖窗口内后续转层后的记录。</li>
+      <li><strong>任务 ROI。</strong>同路径、同窗口的礼物价值 ÷ 已发任务钻石成本。累计用累计值计算，分段用当段值计算。该比值描述同期投入和礼物价值，任务带来的增量和可节省成本需通过对照试验确认。</li>
+      <li><strong>日均分母。</strong>第 2 节按 11 月 4–26 日的 23 个任务完成日等权平均，覆盖各日向前 72 小时的完整入层样本。首次及全部实际入层章节中的原分段日均按 26 个入层日计算。</li>
+      <li><strong>回流分段。</strong>前 24h、24–48h、48–72h 均含区间右端。任务和礼物采用同一观察窗。回流 1 次组的礼物价值和任务成本由同口径全量减去多次回流组得到。比较单次表现时，用同一批已匹配触发单且观察满 72h 的回流人次，含当段无复充的人次。</li>
+      <li><strong>数据范围。</strong>入层以 BI 分层历史中可识别的实际变更为准，日期请求为 UTC+8。充值、送礼与任务已核对 11 月 1–29 日覆盖、订单去重及窗口加总。</li>
+    </ul>
+    <p class="source-links">
+      <a href="https://data-platform.aopacloud.live/bi/#/report/21000">分层流转</a>
+      <a href="https://data-platform.aopacloud.live/bi/#/report/15678">充值明细</a>
+      <a href="https://data-platform.aopacloud.live/bi/#/report/15595">送礼明细</a>
+      <a href="https://data-platform.aopacloud.live/bi/#/report/15988">主播任务完成明细</a>
+    </p>
+  </section>
+</main>
+</body>
+</html>

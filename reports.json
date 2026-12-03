@@ -127,6 +127,22 @@
     "anchor-distribution-trends.html": {
       "title": "分层用户人均分发趋势（活跃、非活跃与回血）",
       "updated_at": "2026-10-26T18:10:28+08:00"
+    },
+    "paid-3d-48h-assessment.html": {
+      "title": "近 3 日付费用户 48 小时承接评估",
+      "updated_at": "2026-12-02T16:58:54+08:00"
+    },
+    "paid-task-duration.html": {
+      "title": "付费任务承接时长分析",
+      "updated_at": "2026-12-03T14:43:01+08:00"
+    },
+    "big-r-task-monthly-review.html": {
+      "title": "11 月大 R 任务复盘",
+      "updated_at": "2026-12-02T20:13:50+08:00"
+    },
+    "big-r-task-gift-distribution.html": {
+      "title": "大 R 任务完成后送礼分布",
+      "updated_at": "2026-12-03T13:07:29+08:00"
     }
   },
   "aliases": {

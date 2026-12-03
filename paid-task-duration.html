@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>充值后任务体验保 2 天还是 3 天｜SahraChat</title>
+<style>
+:root{--ink:#182a29;--muted:#4b625f;--teal:#12665a;--teal-dark:#0d463f;--mist:#edf4f2;--line:#d6e3df;--paper:#fff;--background:#eef2ef;--accent:#843e1f;--warm:#fbf0e8;--max:1100px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--background);font:16px/1.66 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--teal-dark);text-underline-offset:3px}
+button,select{font:inherit}
+a:focus-visible,select:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid #238074;outline-offset:3px}
+.wrap{width:min(var(--max), calc(100% - 64px));margin-inline:auto}
+header{background:#143934;color:#fff;padding:49px 0 29px}
+header h1{font-size:clamp(32px,4.15vw,51px);line-height:1.16;letter-spacing:-.025em;margin:8px 0 16px}
+header p{margin:0;max-width:880px;color:#e6f2ee}
+.eyebrow{font-size:14px;letter-spacing:.04em;font-weight:600}
+header .eyebrow{color:#bde2d6}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.hero-stats div{padding:13px 17px;border:1px solid #5a827a;background:#1b433d;border-radius:11px}
+.hero-stats b{display:block;font-size:25px;line-height:1.25;letter-spacing:-.015em;color:white;margin-top:4px;font-variant-numeric:tabular-nums}
+.hero-stats span{font-size:14px;display:block;color:#d5e9e3}
+nav{padding:15px 0;display:flex;gap:8px 20px;flex-wrap:wrap}
+nav a{color:#effbf6;font-size:14px;font-weight:600;text-decoration:underline}
+main{padding:22px 0 35px}
+section{background:var(--paper);margin:0 0 17px;padding:28px 33px 29px;border:1px solid var(--line);border-radius:14px;scroll-margin-top:12px}
+h2{font-size:clamp(23px,3.0vw,31px);line-height:1.23;letter-spacing:-.017em;margin:0 0 8px}
+h3{font-size:19px;line-height:1.4;margin:25px 0 7px}
+h4{margin:0 0 4px;font-size:16px}
+p{margin:8px 0}
+.sub,.note,small{color:var(--muted)}
+.sub{font-size:14px;margin:5px 0 12px}
+.note,figcaption{font-size:14px}
+ul,ol{padding-left:1.32rem;margin:8px 0}
+li+li{margin-top:5px}
+strong,b{font-weight:700}
+.guide,.callout{margin:18px 0;padding:12px 16px;background:var(--mist);border-left:3px solid #318277;border-radius:0 8px 8px 0}
+.callout.warm{background:var(--warm);border-left-color:#b76c40}
+.guide p,.callout p{margin:1px 0 4px}
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:10px 0 2px}
+.timeline div{padding:7px 12px;background:var(--mist);font-size:13px;line-height:1.52}
+.timeline div + div{border-left:1px solid var(--line)}
+.timeline .changed{background:var(--warm);color:var(--accent)}
+.timeline span{display:block;font-weight:750;font-variant-numeric:tabular-nums}
+.scroll{margin:15px 0 8px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;line-height:1.5;table-layout:auto}
+table caption{text-align:left;padding:10px 13px;font-size:14px;font-weight:700;background:#f8faf9;color:var(--ink);border-bottom:1px solid var(--line)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{font-size:13px;color:var(--teal-dark);background:#ecf4f1;text-align:right;font-weight:700}
+th:first-child{text-align:left}
+tbody td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody th{font-weight:600}
+tbody tr:last-child>*{border-bottom:0}
+tbody tr.total>*{background:#f0f6f3;font-weight:700}
+tbody tr.total td.accent{color:var(--teal-dark)}
+.phase-period{color:var(--muted);font-weight:600}
+.chart{background:#f7faf8;border:1px solid var(--line);border-radius:9px;padding:14px 15px 15px;margin-top:14px}
+.chart h3{margin:0 0 8px}
+.chart-controls{display:flex;gap:9px 13px;flex-wrap:wrap}
+.chart label{display:grid;gap:2px;color:var(--muted);font-size:13px;font-weight:600}
+.chart select{background:white;border:1px solid #9cb5ae;color:var(--ink);border-radius:6px;font-size:14px;padding:5px 7px;max-width:100%}
+.bars{margin-top:12px;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(94px,132px) minmax(50px,1fr) auto;align-items:center;gap:9px;font-size:13px}
+.bar-track{border-radius:3px;background:#e0ece8;height:12px;overflow:hidden}
+.bar-fill{background:#167568;height:100%;width:0}
+.bar-output{color:var(--teal-dark);font-variant-numeric:tabular-nums;font-weight:650;text-align:right;min-width:85px}
+.sources{background:#f5f8f6;border-radius:9px;padding:11px 14px;margin-top:17px;color:var(--muted);font-size:13px}
+.sources h3{font-size:15px;color:var(--ink);margin:0 0 3px}
+.sources b{color:var(--ink);font-size:13px}
+.sources a{font-weight:650}
+.sources ul{margin:4px 0}
+details{border:1px solid var(--line);border-radius:7px;margin:13px 0 0;padding:8px 12px}
+summary{cursor:pointer;font-weight:650;color:var(--teal-dark)}
+details .note{margin:8px 0 1px}
+.defs{display:grid;grid-template-columns:minmax(102px, 170px) 1fr;gap:7px 13px;font-size:14px;margin:10px 0 6px}
+.defs dt{font-weight:650;color:var(--teal-dark)}
+.defs dd{margin:0}
+.footer{font-size:13px;color:var(--muted);margin:14px 7px}
+@media(max-width:720px){
+ .wrap{width:calc(100% - 26px)}
+ header{padding:30px 0 13px}
+ .hero-stats{gap:8px;margin-top:19px}
+ .hero-stats div{padding:10px 9px}
+ .hero-stats b{font-size:19px}
+ .hero-stats span{font-size:12.5px}
+ section{padding:17px 13px 18px}
+ main{padding-top:13px}
+ .scroll.wide table{min-width:590px}
+ #near-windows{min-width:900px}
+ #near-48h{min-width:810px}
+ #report-difference{min-width:660px}
+ .scroll.wide caption::after{content:" · 可左右滑动";color:var(--muted);font-weight:500}
+ .scroll.wide th:first-child{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 var(--line);max-width:138px;white-space:normal}
+ .scroll.wide thead th:first-child{background:#ecf4f1}
+ .scroll.wide .total th:first-child{background:#f0f6f3}
+ #restored-cutoff{min-width:460px}
+ tbody th{min-width:102px}
+ th,td{padding:8px 9px}
+ .timeline div{padding:6px 5px;font-size:12px}
+ .bar{grid-template-columns:99px minmax(26px,1fr) auto;gap:6px}
+ .bar-output{min-width:75px}
+ .chart label{min-width:0}
+ .defs{grid-template-columns:1fr;gap:3px}
+ .defs dd{margin-bottom:5px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body,section{background:white}header{color:#111;background:white;padding:12px 0}header p,header nav a,header .eyebrow,.hero-stats b,.hero-stats span{color:#111}.hero-stats div{background:white;border:1px solid #aaa}.chart,nav{display:none}section{padding:10px 4px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="eyebrow">SahraChat 阿语区 · 2026 年 11 月 · 生产数据</p>
+<h1>充值后任务体验保 2 天还是 3 天</h1>
+<p>建议先验证近 3 日付费缩到 48 小时。230 实验单独判断，重点看充值恢复后第 3 天，具体有多少用户会因为缩短充值保护期而暂停任务。</p>
+<div class="hero-stats">
+<div><span>近 3 日付费 · 充值满 48 小时以后</span><b>1,545.32 美元</b><span>1,871 人的任务被完成 · 24,461 次</span></div>
+<div><span>230 实验 · 恢复后第 3 天且分层符合限制条件</span><b>172.05 美元</b><span>486 人的任务被完成 · 2,811 次</span></div>
+</div>
+<nav aria-label="报告目录"><a href="#three-day">近 3 日付费</a><a href="#before-entry">230 进组前</a><a href="#after-payment">230 充值恢复后</a><a href="#later">后续充值与验证建议</a></nav>
+</div></header>
+<main class="wrap">
+
+<section id="three-day">
+<h2>近 3 日付费的任务量与成本</h2>
+<p class="sub">11 月 4–27 日开始的记录，奖励观察至 11 月 30 日。共 3,366 名用户，12,910 次开始记录。包含 10 月已入层、11 月仍在层内再次充值的记录。</p>
+<p>用户从新付费或 30 日付费转入时，从实际入层时间开始统计。用户还在近 3 日付费时再次充值，从这笔充值开始作为一条新记录，旧记录在这笔充值时结束。用户提前离开分层时，统计也随之结束。同一用户可以出现在多种开始方式里，每笔任务奖励只归一次。</p>
+<div class="guide">
+<h3 style="margin:0 0 5px">从首充到入层，有两个时间点</h3>
+<p class="note">例如，1 日 10 点首充，2 日 10 点进入近 3 日付费。如果一直没有再充值，当前按 4 日 10 点到期。若改为充值后 48 小时，则在 3 日 10 点到期。</p>
+<div class="timeline" aria-label="首充、入层与两个到期时间">
+<div><span>1 日 10 点</span>首充</div><div><span>2 日 10 点</span>进入近 3 日付费</div>
+<div class="changed"><span>3 日 10 点</span>48 小时到期</div><div><span>4 日 10 点</span>72 小时到期</div>
+</div>
+</div>
+<div class="scroll wide" tabindex="0" role="region" aria-label="近 3 日付费各时段的充值、消费和任务"><table id="near-windows"><caption>近 3 日付费各时段的充值、消费和任务</caption><thead><tr><th scope="col">入层或再次充值的方式</th><th scope="col">时段</th><th scope="col">再次充值人数（人）</th><th scope="col">再次充值笔数</th><th scope="col">再次充值金额（美元）</th><th scope="col">消费（折合美元）</th><th scope="col">任务被完成用户（人）</th><th scope="col">任务次数</th><th scope="col">实发任务奖励（美元）</th></tr></thead><tbody><tr><th scope="row">新付费转入</th><td class="phase-period">0–不足 24 小时</td><td data-value="332">332</td><td data-value="332">332</td><td data-value="2206.948596491197">2,206.95</td><td data-value="1357.8283333333334">1,357.83</td><td data-value="1387">1,387</td><td data-value="13028">13,028</td><td data-value="934.13333333">934.13</td></tr><tr><th scope="row">新付费转入</th><td class="phase-period">24–不足 48 小时</td><td data-value="138">138</td><td data-value="138">138</td><td data-value="1206.4425043968063">1,206.44</td><td data-value="286.33416666666665">286.33</td><td data-value="1068">1,068</td><td data-value="9287">9,287</td><td data-value="609.35">609.35</td></tr><tr><th scope="row">新付费转入</th><td class="phase-period">48–不足 72 小时</td><td data-value="13">13</td><td data-value="13">13</td><td data-value="187.16894736842045">187.17</td><td data-value="15.960833333333333">15.96</td><td data-value="101">101</td><td data-value="772">772</td><td data-value="51.70416667">51.70</td></tr><tr><th scope="row">30 日付费转入</th><td class="phase-period">0–不足 24 小时</td><td data-value="399">399</td><td data-value="478">478</td><td data-value="2712.2317163904327">2,712.23</td><td data-value="7032.348333333333">7,032.35</td><td data-value="1213">1,213</td><td data-value="23720">23,720</td><td data-value="1818.425">1,818.43</td></tr><tr><th scope="row">30 日付费转入</th><td class="phase-period">24–不足 48 小时</td><td data-value="133">133</td><td data-value="138">138</td><td data-value="817.5124561402188">817.51</td><td data-value="864.4725">864.47</td><td data-value="840">840</td><td data-value="8966">8,966</td><td data-value="577.77916667">577.78</td></tr><tr><th scope="row">30 日付费转入</th><td class="phase-period">48–不足 72 小时</td><td data-value="81">81</td><td data-value="86">86</td><td data-value="691.373292003991">691.37</td><td data-value="380.56583333333333">380.57</td><td data-value="753">753</td><td data-value="7824">7,824</td><td data-value="484.29583333">484.30</td></tr><tr><th scope="row">仍在近 3 日付费时再次充值</th><td class="phase-period">0–不足 24 小时</td><td data-value="655">655</td><td data-value="6108">6,108</td><td data-value="55913.51614300691">55,913.52</td><td data-value="62792.36083333333">62,792.36</td><td data-value="972">972</td><td data-value="52442">52,442</td><td data-value="5606.45">5,606.45</td></tr><tr><th scope="row">仍在近 3 日付费时再次充值</th><td class="phase-period">24–不足 48 小时</td><td data-value="368">368</td><td data-value="732">732</td><td data-value="9780.258799624364">9,780.26</td><td data-value="5494.253333333333">5,494.25</td><td data-value="746">746</td><td data-value="14002">14,002</td><td data-value="997.11666667">997.12</td></tr><tr><th scope="row">仍在近 3 日付费时再次充值</th><td class="phase-period">48–不足 72 小时</td><td data-value="247">247</td><td data-value="328">328</td><td data-value="4062.1060921481826">4,062.11</td><td data-value="1476.2533333333333">1,476.25</td><td data-value="620">620</td><td data-value="7505">7,505</td><td data-value="481.94583333">481.95</td></tr></tbody></table></div>
+<p class="note">看“时段”列时，新付费和 30 日付费转入从实际入层算。仍在层内再次充值时，从这笔充值成功算。人数按该行的用户去重。再次充值的 8,368 次单独统计，最初从新付费转入的有 4,445 次，从 30 日付费转入的有 3,878 次，其余 45 次来自其他分层。</p>
+<p>表里的再次充值归到充值发生前仍有效的时段。这笔充值若开启新的时段，它的人数、笔数和金额仍归前一段。新时段从充值成功起算，再次充值只统计这之后发生的付款。消费按发生时点归入相应时段，以消费明细中的业务消费钻石折算美元。</p>
+<details id="prior-report-comparison"><summary>与之前的《近 3 日付费用户 48 小时承接评估》对照</summary>
+<p>旧版观察的是 11 月 1–26 日实际入层的人，从每次入层往后看最多 72 小时。用户在这期间又充值，任务仍随原入层记录统计，入层后已经在其他分层时完成的任务也会计入。新版的开始日期是 11 月 4–27 日，只统计任务记录仍为近 3 日付费的订单，层内再次充值后的任务另起一段。</p>
+<p>例如，1 日 10 点入层，2 日 22 点又充值，3 日 12 点完成任务。旧版记在入层后第 50 小时，新版记在「仍在近 3 日付费时再次充值」的第 14 小时。</p>
+<div class="scroll wide" tabindex="0" role="region" aria-label="同样从入层算，核对入层后 48–72 小时的任务次数"><table id="report-difference"><caption>同样从入层算，核对入层后 48–72 小时的任务次数</caption><thead><tr><th scope="col">入层路径</th><th scope="col">旧版报告</th><th scope="col">转到再次充值行</th><th scope="col">任务记录为其他分层</th><th scope="col">统计日期和起止时点差额</th><th scope="col">新版报告</th></tr></thead><tbody><tr><th scope="row">新付费转入</th><td data-value="13743">13,743</td><td data-value="-6249">-6,249</td><td data-value="-6169">-6,169</td><td data-value="-553">-553</td><td data-value="772">772</td></tr><tr><th scope="row">30 日付费转入</th><td data-value="14574">14,574</td><td data-value="-5482">-5,482</td><td data-value="-404">-404</td><td data-value="-864">-864</td><td data-value="7824">7,824</td></tr></tbody></table></div>
+<p class="note">旧表上半按 24、48、72 小时累计。要看第 3 天的任务总次数，用 72 小时累计减去 48 小时累计。旧表下半按 26 个入层日求日均，新版列的是各时段合计。</p>
+<p>例如，30 日付费回流这段的旧版奖励是 1,254,140 钻，折合 1,045.12 美元。新版是 581,155 钻，折合 484.30 美元。</p>
+<p class="note">按奖励订单逐笔对照，两版截图的任务数和奖励均已复算。旧版的人数是完成任务的主播，新版的人数是被完成任务的用户。旧版成本为钻石，旧版的送礼价值为礼物面值。新版奖励和消费为折算美元，充值为成功订单中的美元金额。</p>
+</details>
+<div class="chart" aria-labelledby="near-chart-title">
+<h3 id="near-chart-title">查看每个时段的差异</h3>
+<div class="chart-controls">
+<label>开始方式<select id="chart-group"><option value="全部开始方式">全部开始方式</option><option value="新付费转入">新付费转入</option><option value="30 日付费转入">30 日付费转入</option><option value="仍在近 3 日付费时再次充值">仍在近 3 日付费时再次充值</option><option value="其他来源">其他来源</option></select></label>
+<label>指标<select id="chart-metric"><option value="usd">奖励成本（美元）</option><option value="users">任务被完成用户数</option><option value="tasks">任务次数</option></select></label>
+</div>
+<div class="bars" id="near-chart-bars" aria-live="polite">
+<div class="bar"><span>0–不足 24 小时</span><div class="bar-track" aria-hidden="true"><div class="bar-fill"></div></div><span class="bar-output"></span></div><div class="bar"><span>24–不足 48 小时</span><div class="bar-track" aria-hidden="true"><div class="bar-fill"></div></div><span class="bar-output"></span></div><div class="bar"><span>48–不足 72 小时</span><div class="bar-track" aria-hidden="true"><div class="bar-fill"></div></div><span class="bar-output"></span></div>
+</div>
+</div>
+<h3>如果改为充值后 48 小时</h3>
+<div class="scroll wide" tabindex="0" role="region" aria-label="按最近一次充值算，满 48 小时后仍在近 3 日付费的充值、消费和任务"><table id="near-48h"><caption>按最近一次充值算，满 48 小时后仍在近 3 日付费的充值、消费和任务</caption><thead><tr><th scope="col">入层或再次充值的方式</th><th scope="col">仍处在原分层的用户</th><th scope="col">再次充值（美元）</th><th scope="col">消费（折合美元）</th><th scope="col">任务被完成用户</th><th scope="col">任务次数</th><th scope="col">任务奖励（美元）</th><th scope="col">完成任务的主播</th></tr></thead><tbody><tr class=total><th scope="row">全部开始方式</th><td class=accent data-value="3236">3,236</td><td class=accent data-value="5825.3939455556165">5,825.39</td><td class=accent data-value="2069.405">2,069.41</td><td class=accent data-value="1871">1,871</td><td class=accent data-value="24461">24,461</td><td class=accent data-value="1545.32083333">1,545.32</td><td class=accent data-value="2221">2,221</td></tr><tr><th scope="row">新付费转入</th><td data-value="2201">2,201</td><td data-value="1071.9145614034426">1,071.91</td><td data-value="212.3775">212.38</td><td data-value="1038">1,038</td><td data-value="9103">9,103</td><td data-value="577.47916667">577.48</td><td data-value="1252">1,252</td></tr><tr><th scope="row">30 日付费转入</th><td data-value="997">997</td><td data-value="691.373292003991">691.37</td><td data-value="380.56583333333333">380.57</td><td data-value="753">753</td><td data-value="7824">7,824</td><td data-value="484.29583333">484.30</td><td data-value="933">933</td></tr><tr><th scope="row">仍在近 3 日付费时再次充值</th><td data-value="900">900</td><td data-value="4062.1060921481826">4,062.11</td><td data-value="1476.2533333333333">1,476.25</td><td data-value="620">620</td><td data-value="7505">7,505</td><td data-value="481.94583333">481.95</td><td data-value="1311">1,311</td></tr><tr><th scope="row">其他来源</th><td data-value="5">5</td><td data-value="0.0">0.00</td><td data-value="0.20833333333333334">0.21</td><td data-value="3">3</td><td data-value="29">29</td><td data-value="1.6">1.60</td><td data-value="10">10</td></tr></tbody></table></div>
+<p>只取任务完成时距最近一笔充值已满 48 小时、未满 72 小时，且当时仍记录为近 3 日付费的任务。对应历史奖励 <strong>1,545.32 美元</strong>，占本模块已统计奖励的 <strong>13.4%</strong>。开始日共 24 天，每个开始日平均对应 64.39 美元的这类奖励。</p>
+<p>新付费转入所涉及的 577.48 美元中，524.70 美元（90.9%）发生在<b>入层后 24–48 小时</b>。按最近充值时间算，这些任务已经超过 48 小时。</p>
+<p>这段时间里，1,786 名用户对应的私聊任务获得奖励，1,531 名用户对应的上麦任务获得奖励。同一用户可以同时计入这两类。</p>
+<p class="note">转出近 3 日付费后，用户仍可能按其他分层继续带任务。可以节省多少，要看实验组实际少发了多少奖励。</p>
+<details><summary>指标怎么计算</summary>
+<dl class="defs">
+<dt>任务被完成用户</dt><dd>至少有 1 笔任务奖励记录对应这个用户。同一个用户在同一行只计一次。</dd>
+<dt>再次充值人数、笔数和金额</dt><dd>取成功到账的原生、三方、币商订单。每行按用户去重得到人数，按订单去重得到笔数，再将这些订单的美元金额相加。每笔订单的统计只归一段。</dd>
+<dt>消费金额</dt><dd>将对应时段的业务消费钻石按 1,200 钻折算 1 美元。游戏消费按报表中的净额记录计入，记录中的正负数如实相加。任务奖励也按 1,200 钻折算 1 美元。</dd>
+<dt>任务次数</dt><dd>按实际发放的任务奖励订单去重。同一个任务有多个真实奖励订单时，每笔各计一次。</dd>
+<dt>奖励成本</dt><dd>实发任务奖励钻石相加，再除以 1,200，得到美元折算金额。按完成时间归入对应时段。</dd>
+<dt>仍处在原分层的用户</dt><dd>从最近充值满 48 小时起，到再次充值、实际离层或满 72 小时之前，仍有时间处在原分层的用户。发没发过奖都计入，按用户去重。</dd>
+<dt>私聊、上麦任务对应用户</dt><dd>按任务类型分别筛出获奖订单，每类按用户去重。数值覆盖报表有奖励的任务。</dd>
+<dt>完成任务的主播</dt><dd>完成过表内至少一笔任务、且任务记录中身份为主播的人，按主播去重。</dd>
+<dt>开始记录</dt><dd>每次真实入层或仍在层内时再次充值各计一次。因缺少可匹配的触发充值，另有 5 次入层未纳入分段。</dd>
+</dl>
+</details>
+<aside class="sources"><h3>数据来源</h3><ul><li><b>数据集</b> 用户分层流转（3050） <b>报表</b> <a href="https://data-platform.aopacloud.live/bi/#/report/21000">用户分层流转-全部数据（21000）</a><br>实际进入和离开近 3 日付费的时间、上一个分层、注册时间。</li><li><b>数据集</b> 充值明细（2404） <b>报表</b> <a href="https://data-platform.aopacloud.live/bi/#/report/15678">充值明细（15678）</a><br>钻石到账成功的充值订单、支付时间、美元金额。</li><li><b>数据集</b> 主播任务2.0明细（2480） <b>报表</b> <a href="https://data-platform.aopacloud.live/bi/#/report/15988">主播任务完成明细（15988）</a><br>任务完成时间、对应用户和主播、任务类型、奖励订单、实发钻石、任务记录里的分层。</li><li><b>数据集</b> 消费明细（2473） <b>报表</b> <a href="https://data-platform.aopacloud.live/bi/#/report/15951">消费明细（15951）</a><br>逐用户和消费发生时间，取业务消费钻石数，游戏保留净额。</li></ul></aside>
+</section>
+
+<section id="before-entry">
+<h2>230 实验用户进组前的任务量</h2>
+<p class="sub">11 月 1–30 日实际进入 230 实验组，共 3,698 名用户。任务最早追溯到 10 月 29 日。</p>
+<p>用每人的实际进组时刻往前数 72 小时。例如，10 日 10 点进组，前 24 小时从 9 日 10 点算起。每个人都按这个方式计算。</p><p>活跃用户指在该时段内至少有一次 App 前台在线记录的入组用户。同一时段内，一人只计一次。72 小时合计对三个时段的用户重新去重。</p>
+<div class="scroll wide" tabindex="0" role="region" aria-label="实际入组用户在入组前 72 小时的活跃与任务记录"><table id="pre-entry"><caption>实际入组用户在进组前 72 小时的活跃和任务</caption><thead><tr><th scope="col">距离进组时间</th><th scope="col">活跃用户（人）</th><th scope="col">任务被完成用户</th><th scope="col">任务次数</th><th scope="col">奖励成本（美元）</th></tr></thead><tbody><tr><th scope="row">进组前 0–24 小时</th><td data-value="1531">1,531</td><td data-value="1053">1,053</td><td data-value="7096">7,096</td><td data-value="363.19583333">363.20</td></tr><tr><th scope="row">进组前 24–48 小时</th><td data-value="1596">1,596</td><td data-value="1210">1,210</td><td data-value="8547">8,547</td><td data-value="445.325">445.33</td></tr><tr><th scope="row">进组前 48–72 小时</th><td data-value="1986">1,986</td><td data-value="1444">1,444</td><td data-value="10679">10,679</td><td data-value="651.09166667">651.09</td></tr><tr class=total><th scope="row">72 小时合计</th><td data-value="2323" class="accent">2,323</td><td class=accent data-value="1715">1,715</td><td class=accent data-value="26322">26,322</td><td class=accent data-value="1459.6125">1,459.61</td></tr></tbody></table></div>
+<p>离进组越近，此前完成的任务越少。进组前 24 小时有 7,096 次任务，发放奖励 363.20 美元。这个数字说明进组前仍发生多少任务。充值后第 3 天是否可以缩短，看下一模块。</p>
+<details><summary>指标怎么计算</summary>
+<p class="note">活跃按 TEA 的服务端活跃心跳事件统计，仅计 App 处于前台的记录。根据事件时刻落入其中一个时段，按同一批入组用户逐人去重。</p><p class="note">按报表首次进组时间，以完成时间与进组时间的差分为三段。距进组时间刚好 24 小时归前 24 小时，刚好 48 小时归 24–48 小时；进组同一秒的任务不计。用户数按时段去重，72 小时合计重新按用户去重。任务次数按奖励订单去重；奖励钻石相加后按 1,200 钻折算 1 美元。</p>
+</details>
+<aside class="sources"><h3>数据来源</h3><ul><li><b>数据集</b> 实验数据（2997） <b>报表</b> <a href="https://data-platform.aopacloud.live/bi/#/report/20495">实验数据（20495）</a><br>230 实验组的用户、入组日期、进组时间。</li><li><b>数据集</b> 主播任务2.0明细（2480） <b>报表</b> <a href="https://data-platform.aopacloud.live/bi/#/report/15988">主播任务完成明细（15988）</a><br>任务完成时间、对应用户和主播、任务类型、奖励订单、实发钻石、任务记录里的分层。</li><li><b>数据集</b> TEA 项目 66 · App 活跃心跳 <code>active_heartbeat_backend</code>（77816）<br><b>报表</b> 事件分析（临时查询）。用用户 ID、事件时间和前台状态匹配入组前小时窗口。 <a href="https://data-platform.aopacloud.live/tea#/behavior/event/-1">打开 TEA 事件分析</a></li></ul></aside>
+</section>
+
+<section id="after-payment">
+<h2>230 实验用户充值恢复后，第 3 天还有多少任务</h2>
+<p class="sub">11 月 1–26 日阿语区自然日。共 1,892 名实验组用户，2,371 次将充值订单与恢复状态对上的记录。</p>
+<p>只看实际从“暂停”切换到“恢复”、且同一用户在前后 60 秒内有成功充值的记录。恢复后如再次充值或再次暂停，当前这次观察到此结束。以阿语区时间（UTC+3）算自然日，例如周一充值，充值后第 3 天是周四。</p>
+<div class="scroll wide" tabindex="0" role="region" aria-label="仍处在这次恢复后的可带任务时段时，已完成的任务"><table id="restored-days"><caption>仍处在这次恢复后的可带任务时段时，已完成的任务</caption><thead><tr><th scope="col">距充值日期</th><th scope="col">当天仍处于恢复状态的用户</th><th scope="col">任务被完成用户</th><th scope="col">任务次数</th><th scope="col">奖励成本（美元）</th></tr></thead><tbody><tr><th scope="row">充值当天</th><td data-value="1891">1,891</td><td data-value="1291">1,291</td><td data-value="12596">12,596</td><td data-value="971.44583333">971.45</td></tr><tr><th scope="row">充值后第 1 天</th><td data-value="1508">1,508</td><td data-value="962">962</td><td data-value="8174">8,174</td><td data-value="525.15833333">525.16</td></tr><tr><th scope="row">充值后第 2 天</th><td data-value="1382">1,382</td><td data-value="808">808</td><td data-value="6548">6,548</td><td data-value="392.325">392.33</td></tr><tr class=total><th scope="row">充值后第 3 天</th><td class=accent data-value="1311">1,311</td><td class=accent data-value="699">699</td><td class=accent data-value="5482">5,482</td><td class=accent data-value="333.39166667">333.39</td></tr></tbody></table></div>
+<h3>第 3 天的任务中，有多少可能受改动影响</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="对充值后第 3 天的历史任务进一步筛选"><table id="restored-cutoff"><caption>对充值后第 3 天的历史任务进一步筛选</caption><thead><tr><th scope="col">筛选条件</th><th scope="col">任务被完成用户</th><th scope="col">任务次数</th><th scope="col">奖励成本（美元）</th></tr></thead><tbody><tr><th scope="row">第 3 天，任务记录中的分层符合 230 限制条件</th><td data-value="486">486</td><td data-value="2811">2,811</td><td data-value="172.05">172.05</td></tr><tr><th scope="row">其中，连续四个 BI 报表日都没有记到扣钻和游戏下注</th><td data-value="35">35</td><td data-value="231">231</td><td data-value="13.9125">13.91</td></tr></tbody></table></div>
+<p>第 3 天共发放 <strong>333.39 美元</strong>。其中 172.05 美元对应的任务完成时，用户为 30 日付费、超 30 日付费，或恢复时记录的累充低于 288,000 钻且任务当时仍为大 R。进一步收窄到相邻四个 BI 报表日都没记到扣钻和下注的用户，历史奖励为 13.91 美元。</p>
+<p class="note">230 暂停还要判断消费。当前 BI 只能用日报辅助判断。阿语区三个完整自然日横跨四个北京时间报表日，查这四天都为零能找到一部分记录。准确判断“消费低于 100 钻”需要与线上使用同一套消费记录和自然日，表内两笔金额都是历史奖励。</p>
+<details><summary>指标和分母怎么计算</summary>
+<dl class="defs">
+<dt>当天仍处于恢复状态的用户</dt><dd>当天有一段时间仍处于这次恢复状态，且恢复后还没再充值的人，按用户去重。当天是否完成任务均计入。</dd>
+<dt>任务被完成用户</dt><dd>在该自然日的实际恢复时段内，至少有一笔任务奖励的用户，按用户去重。</dd>
+<dt>任务次数和成本</dt><dd>按奖励订单去重。实发奖励钻石相加，除以 1,200 折算美元。</dd>
+<dt>充值和恢复配对</dt><dd>匹配同一用户、前后 60 秒内距离恢复最近的成功充值。一笔充值只匹配一次。11 月整月配对 2,635 次，其中 2,627 次相差不超过 5 秒。上表另按日期筛选，保证看完后 3 个自然日。</dd>
+<dt>四天未记录扣钻和下注</dt><dd>检查从充值当天至充值后第 3 天这四个 BI 日期。两项合计字段必须在每一天都为 0。有日报其他用户记录、该用户无记录时记为没有记录。</dd>
+</dl>
+</details>
+<aside class="sources"><h3>数据来源</h3><ul><li><b>数据集</b> 实验数据（2997） <b>报表</b> <a href="https://data-platform.aopacloud.live/bi/#/report/20495">实验数据（20495）</a><br>确认用户属于 SahraChat 阿语区，且已在 230 实验组。</li><li><b>数据集</b> TEA 项目 66 · 230 实验状态事件 <code>group_record_backend</code>（84627）<br><b>报表</b> 事件分析（临时查询）<br>用途是确认从暂停变为恢复、从恢复变为暂停的时间和状态。 <a href="https://data-platform.aopacloud.live/tea#/behavior/event/-1">打开 TEA 事件分析</a></li><li><b>数据集</b> 充值明细（2404） <b>报表</b> <a href="https://data-platform.aopacloud.live/bi/#/report/15678">充值明细（15678）</a><br>钻石到账成功的充值订单、支付时间、美元金额。</li><li><b>数据集</b> 主播任务2.0明细（2480） <b>报表</b> <a href="https://data-platform.aopacloud.live/bi/#/report/15988">主播任务完成明细（15988）</a><br>任务完成时间、对应用户和主播、任务类型、奖励订单、实发钻石、任务记录里的分层。</li><li><b>数据集</b> 消费报表（2339） <b>报表</b> <a href="https://data-platform.aopacloud.live/bi/#/report/15468">消费报表（15468）</a><br>按用户、报表日期统计的财务消费钻石和游戏下注钻石。</li></ul></aside>
+</section>
+
+<section id="later">
+<h2>后续充值与验证建议</h2>
+<p>近 3 日付费从充值满 48 小时开始观察，230 从充值后第 3 个阿语区自然日开始观察。只纳入到这个时点仍在原状态、之后能看满 7 天的用户。每张表对同一用户只取最早符合条件的一次。</p>
+<div class="scroll wide" tabindex="0" role="region" aria-label="近 3 日付费 · 充值满 48 小时后的 7 天"><table id="later-near"><caption>近 3 日付费 · 充值满 48 小时后的 7 天</caption><thead><tr><th scope="col">观察人群</th><th scope="col">观察用户</th><th scope="col">再次充值用户</th><th scope="col">再次充值比例</th><th scope="col">再次充值笔数</th><th scope="col">再次充值金额（美元）</th></tr></thead><tbody><tr class=total><th scope="row">全部开始方式</th><td class=accent data-value="2668">2,668</td><td class=accent data-value="949">949</td><td class=accent data-value="0.35569715142428787">35.6%</td><td class=accent data-value="3512">3,512</td><td class=accent data-value="32005.52790784812">32,005.53</td></tr><tr><th scope="row">新付费转入</th><td data-value="1759">1,759</td><td data-value="500">500</td><td data-value="0.28425241614553726">28.4%</td><td data-value="1113">1,113</td><td data-value="6956.61812987179">6,956.62</td></tr><tr><th scope="row">30 日付费转入</th><td data-value="399">399</td><td data-value="131">131</td><td data-value="0.3283208020050125">32.8%</td><td data-value="291">291</td><td data-value="3433.149518756236">3,433.15</td></tr><tr><th scope="row">仍在近 3 日付费时再次充值</th><td data-value="506">506</td><td data-value="317">317</td><td data-value="0.6264822134387352">62.6%</td><td data-value="2104">2,104</td><td data-value="21611.800259220097">21,611.80</td></tr><tr><th scope="row">其他来源</th><td data-value="4">4</td><td data-value="1">1</td><td data-value="0.25">25.0%</td><td data-value="4">4</td><td data-value="3.96">3.96</td></tr></tbody></table></div>
+<div class="scroll wide" tabindex="0" role="region" aria-label="230 实验 · 充值后第 3 天开始的 7 天"><table id="later-experiment"><caption>230 实验 · 充值后第 3 天开始的 7 天</caption><thead><tr><th scope="col">观察人群</th><th scope="col">观察用户</th><th scope="col">再次充值用户</th><th scope="col">再次充值比例</th><th scope="col">再次充值笔数</th><th scope="col">再次充值金额（美元）</th></tr></thead><tbody><tr class=total><th scope="row">第 3 天开始时，实验仍处于恢复状态</th><td class=accent data-value="1181">1,181</td><td class=accent data-value="414">414</td><td class=accent data-value="0.3505503810330229">35.1%</td><td class=accent data-value="980">980</td><td class=accent data-value="5832.947085663336">5,832.95</td></tr></tbody></table></div>
+<p>近 3 日付费在 48 小时之后仍处在原分层的用户中，35.6% 在接下来 7 天再次充值。仍在近 3 日付费时已充过的用户，后续再次充值比例为 62.6%。230 对应的恢复样本中，这个比例为 35.1%。这些是在现有规则下发生的行为，两批用户的观察起点和进入条件不同。</p>
+<div class="callout warm">
+<h3 style="margin:0 0 5px">建议先验证近 3 日付费</h3>
+<ol>
+<li>小流量按用户随机分组。对照组仍保 72 小时，实验组保 48 小时。重点核对新付费转入用户在入层后的实际承接变化。</li>
+<li>按两组各自分配进去的全部用户统计。主要看任务奖励成本，另看 7 天再次充值比例、每名用户的再次充值金额，以及完成私聊、上麦任务的用户比例。能节省多少奖励和主播资源，以两组的实际差异为准。</li>
+<li>230 单独验证。先补齐第 3 天用来判断“低于 100 钻”的消费金额，再决定是否值得缩短。验证时只改充值保护期，保持消费判断使用原来的 3 个自然日。</li>
+</ol>
+</div>
+<details><summary>指标怎么计算</summary>
+<dl class="defs">
+<dt>观察用户</dt><dd>满足本模块起点条件并可观察满 7 天的用户。没有再次充值也进入分母。</dd>
+<dt>再次充值用户</dt><dd>从该时点起的 7 天内，至少有一笔成功充值的用户。触发本次分层或恢复的充值单不计。</dd>
+<dt>再次充值比例</dt><dd>再次充值用户数除以观察用户数。</dd>
+<dt>再次充值笔数</dt><dd>观察期内按成功充值订单去重。原生、三方、币商均计入。</dd>
+<dt>再次充值金额</dt><dd>将这些成功充值订单的报表美元金额相加。</dd>
+</dl>
+</details>
+<aside class="sources"><h3>数据来源</h3><ul><li><b>数据集</b> 充值明细（2404） <b>报表</b> <a href="https://data-platform.aopacloud.live/bi/#/report/15678">充值明细（15678）</a><br>钻石到账成功的充值订单、支付时间、美元金额。</li><li><b>数据集</b> 用户分层流转（3050） <b>报表</b> <a href="https://data-platform.aopacloud.live/bi/#/report/21000">用户分层流转-全部数据（21000）</a><br>确认到充值满 48 小时仍处于近 3 日付费。</li><li><b>数据集</b> 实验数据（2997） <b>报表</b> <a href="https://data-platform.aopacloud.live/bi/#/report/20495">实验数据（20495）</a><br>确认 230 实验组身份和纳入时间。</li><li><b>数据集</b> TEA 项目 66 · 230 实验状态事件 <code>group_record_backend</code>（84627）<br><b>报表</b> 事件分析（临时查询）<br>用途是确认从暂停变为恢复、从恢复变为暂停的时间和状态。 <a href="https://data-platform.aopacloud.live/tea#/behavior/event/-1">打开 TEA 事件分析</a></li></ul></aside>
+</section>
+
+<section id="checks">
+<h2>附录 · 时间、数据核对与适用范围</h2>
+<p>范围为线上 SahraChat 阿语区。分层流转补查了 10 月 5 日到 11 月 30 日，用于识别 11 月初仍未离层的用户。分层、入组和任务按用户 <code>aid=wowchat</code> 或 <code>user_aid=wowchat</code> 筛选。充值明细按阿语区查询，并按用户匹配这两批人。每个模块的人数单独按用户去重，跨模块可能涉及同一用户。</p>
+<ul class="note">
+<li>BI 日期请求按 UTC+8，任务和充值的时间字段逐条校验与报表日期一致。用 TEA 进组事件与 BI 进组时间核对时，133 位重合用户的时间差都在 1 秒内。源表分区的时区与最终回补情况待确认。</li>
+<li>BI 44 次取数全部返回成功，返回行数与报表总行数一致，均未达到 50,000 行上限。任务明细共 273,642 个去重奖励订单，查询用于匹配目标用户和时间。近 3 日付费早期查询的 28,546 笔充值与全日龄充值明细一致。</li>
+<li>TEA 的 230 恢复和暂停明细按天与汇总记录核对，共 25,739 次事件。阿语区归属来自实查的 BI 实验名单，恢复后的样本只包含能匹配到成功充值的记录。</li>
+</ul>
+</section>
+<p class="footer">数据截至 2026 年 11 月 30 日，任务与充值取数于 2026 年 12 月 2 日，消费于 12 月 3 日补查，均为北京时间。任务成本按实发奖励折算。页面可离线查看。</p>
+</main>
+<script type="application/json" id="near-chart-data">{"全部开始方式": [{"windowUsers": 3366, "windowEpisodes": 12910, "users": 2385, "tasks": 89258, "diamonds": 10035315, "usd": 8362.7625, "anchors": 3970, "interaction_users": 2289, "chat_users": 2241, "voice_users": 1964, "chat_tasks": 39768, "voice_tasks": 20224}, {"windowUsers": 3317, "windowEpisodes": 5850, "users": 2005, "tasks": 32285, "diamonds": 2622965, "usd": 2185.80416667, "anchors": 2681, "interaction_users": 1973, "chat_users": 1911, "voice_users": 1661, "chat_tasks": 17896, "voice_tasks": 9130}, {"windowUsers": 2053, "windowEpisodes": 3161, "users": 1299, "tasks": 16114, "diamonds": 1222390, "usd": 1018.65833333, "anchors": 1809, "interaction_users": 1276, "chat_users": 1239, "voice_users": 1073, "chat_tasks": 9136, "voice_tasks": 4725}], "新付费转入": [{"windowUsers": 2577, "windowEpisodes": 2577, "users": 1387, "tasks": 13028, "diamonds": 1120960, "usd": 934.13333333, "anchors": 1656, "interaction_users": 1327, "chat_users": 1253, "voice_users": 1001, "chat_tasks": 6940, "voice_tasks": 3716}, {"windowUsers": 2238, "windowEpisodes": 2238, "users": 1068, "tasks": 9287, "diamonds": 731220, "usd": 609.35, "anchors": 1273, "interaction_users": 1041, "chat_users": 981, "voice_users": 829, "chat_tasks": 5220, "voice_tasks": 2895}, {"windowUsers": 522, "windowEpisodes": 522, "users": 101, "tasks": 772, "diamonds": 62045, "usd": 51.70416667, "anchors": 215, "interaction_users": 97, "chat_users": 92, "voice_users": 60, "chat_tasks": 436, "voice_tasks": 227}], "30 日付费转入": [{"windowUsers": 1405, "windowEpisodes": 1955, "users": 1213, "tasks": 23720, "diamonds": 2182110, "usd": 1818.425, "anchors": 2247, "interaction_users": 1163, "chat_users": 1135, "voice_users": 996, "chat_tasks": 12049, "voice_tasks": 6525}, {"windowUsers": 1111, "windowEpisodes": 1444, "users": 840, "tasks": 8966, "diamonds": 693335, "usd": 577.77916667, "anchors": 1118, "interaction_users": 831, "chat_users": 803, "voice_users": 702, "chat_tasks": 5060, "voice_tasks": 2723}, {"windowUsers": 997, "windowEpisodes": 1261, "users": 753, "tasks": 7824, "diamonds": 581155, "usd": 484.29583333, "anchors": 933, "interaction_users": 743, "chat_users": 717, "voice_users": 656, "chat_tasks": 4397, "voice_tasks": 2526}], "仍在近 3 日付费时再次充值": [{"windowUsers": 1013, "windowEpisodes": 8368, "users": 972, "tasks": 52442, "diamonds": 6727740, "usd": 5606.45, "anchors": 3226, "interaction_users": 919, "chat_users": 906, "voice_users": 820, "chat_tasks": 20746, "voice_tasks": 9969}, {"windowUsers": 977, "windowEpisodes": 2163, "users": 746, "tasks": 14002, "diamonds": 1196540, "usd": 997.11666667, "anchors": 1889, "interaction_users": 738, "chat_users": 725, "voice_users": 607, "chat_tasks": 7600, "voice_tasks": 3503}, {"windowUsers": 900, "windowEpisodes": 1375, "users": 620, "tasks": 7505, "diamonds": 578335, "usd": 481.94583333, "anchors": 1311, "interaction_users": 608, "chat_users": 596, "voice_users": 473, "chat_tasks": 4297, "voice_tasks": 1969}], "其他来源": [{"windowUsers": 10, "windowEpisodes": 10, "users": 5, "tasks": 68, "diamonds": 4505, "usd": 3.75416667, "anchors": 26, "interaction_users": 5, "chat_users": 4, "voice_users": 4, "chat_tasks": 33, "voice_tasks": 14}, {"windowUsers": 5, "windowEpisodes": 5, "users": 3, "tasks": 30, "diamonds": 1870, "usd": 1.55833333, "anchors": 11, "interaction_users": 3, "chat_users": 3, "voice_users": 3, "chat_tasks": 16, "voice_tasks": 9}, {"windowUsers": 3, "windowEpisodes": 3, "users": 1, "tasks": 13, "diamonds": 855, "usd": 0.7125, "anchors": 5, "interaction_users": 1, "chat_users": 1, "voice_users": 1, "chat_tasks": 6, "voice_tasks": 3}]}</script>
+<script>
+(() => {
+  const data = JSON.parse(document.getElementById("near-chart-data").textContent);
+  const groups = document.getElementById("chart-group");
+  const metrics = document.getElementById("chart-metric");
+  const bars = [...document.querySelectorAll("#near-chart-bars .bar")];
+  const number = new Intl.NumberFormat("zh-CN");
+  const money = new Intl.NumberFormat("zh-CN", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  function draw() {
+    const metric = metrics.value;
+    const values = data[groups.value].map(item => item[metric]);
+    const max = Math.max(...values, 1);
+    bars.forEach((bar, index) => {
+      const value = values[index];
+      bar.querySelector(".bar-fill").style.width = (value / max * 100) + "%";
+      const output = bar.querySelector(".bar-output");
+      output.textContent = metric === "usd" ? money.format(value) + " 美元" : number.format(value) + (metric === "tasks" ? " 次" : " 人");
+    });
+  }
+  groups.addEventListener("change", draw);
+  metrics.addEventListener("change", draw);
+  draw();
+})();
+</script>
+</body>
+</html>
